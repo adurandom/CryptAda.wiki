@@ -9,7 +9,7 @@ At this time, and beyond some support functionality, **CryptAda** provides:
    * MIME encoder. Implemented according the [RFC 2045](https://tools.ietf.org/html/rfc2045)
 
 * [**Cryptographic hash functions**](https://en.wikipedia.org/wiki/Cryptographic_hash_function) that map data of arbitrary length into fixed length hashes. These functions are also known as message digests.
-   * MD2. Implemented according [RFC 1319](https://tools.ietf.org/html/rfc1319)
-   * MD4. Implemented according [RFC 1320](https://tools.ietf.org/html/rfc1320)
-   * MD5. Implemented according [RFC 1321](https://tools.ietf.org/html/rfc1321)
-   * SHA-1. FIPS-PUB-180 ([Wikipedia](https://en.wikipedia.org/wiki/SHA-1))
+   * MD2 ([Wikipedia](https://en.wikipedia.org/wiki/MD2)). Implemented according [RFC 1319](https://tools.ietf.org/html/rfc1319)
+   * MD4 ([Wikipedia](https://en.wikipedia.org/wiki/MD4)). Implemented according [RFC 1320](https://tools.ietf.org/html/rfc1320)
+   * MD5 ([Wikipedia](https://en.wikipedia.org/wiki/MD5)). Implemented according [RFC 1321](https://tools.ietf.org/html/rfc1321)
+   * SHA-1 ([Wikipedia](https://en.wikipedia.org/wiki/SHA-1))
