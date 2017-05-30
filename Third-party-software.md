@@ -1,2 +1,2 @@
 Currently **CryptAda** uses the following third-party software:
-* [Simple Components for Ada (by Dmitry Kazakov)](http://www.dmitry-kazakov.de/ada/components.htm)
+* [Simple Components for Ada (by Dmitry Kazakov)](http://www.dmitry-kazakov.de/ada/components.htm). CryptAda uses the smart pointers implementation (Object, and Object.Handle) for the algorithm objects.
