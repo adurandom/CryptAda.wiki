@@ -140,6 +140,12 @@ Argument names indicate the significance of the part (L => Low, H => High).
                   L              : in     Four_Bytes;
                   H              : in     Four_Bytes)
       return   Eight_Bytes;
-```ada
+```
+### Packing byte arrays
+Next subprograms allow to 'pack' byte arrays' bytes into modular values. The subprograms provide an argument (Order) that allow to specify the significance of the bytes into the resulting modular value.
 
+```
+Example:
+
+```
 
