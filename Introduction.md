@@ -30,9 +30,13 @@ At this time, and beyond some support functionality, **CryptAda** provides:
 
 * [**Block ciphers**](https://en.wikipedia.org/wiki/Block_cipher)
    * DES ([Wikipedia](https://en.wikipedia.org/wiki/Data_Encryption_Standard))
-   * DESX ([Wikipedia] (https://en.wikipedia.org/wiki/DES-X))
+   * DESX ([Wikipedia](https://en.wikipedia.org/wiki/DES-X))
    * DES2X
-   * TDEA (Triple DES EDE) ([Wikipedia] (https://en.wikipedia.org/wiki/Triple_DES))
-   * CAST-128 ([Wikipedia] (https://en.wikipedia.org/wiki/CAST-128))
-   * [AES] (https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
+   * TDEA (Triple DES EDE) ([Wikipedia](https://en.wikipedia.org/wiki/Triple_DES))
+   * CAST-128 ([Wikipedia](https://en.wikipedia.org/wiki/CAST-128))
+   * AES ([Wikipedia](https://en.wikipedia.org/wiki/Advanced_Encryption_Standard))
+   * Blowfish ([Wikipedia](https://en.wikipedia.org/wiki/Blowfish_(cipher)))
+   * RC2 ([Wikipedia](https://en.wikipedia.org/wiki/RC2))
+   * IDEA ([Wikipedia](https://en.wikipedia.org/wiki/International_Data_Encryption_Algorithm))
+   * Twofish ([Wikipedia](https://en.wikipedia.org/wiki/Twofish))
 
