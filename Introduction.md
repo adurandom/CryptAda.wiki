@@ -16,3 +16,7 @@ At this time, and beyond some support functionality, **CryptAda** provides:
    * SHA-2 (224, 256, 384, and 512-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/SHA-2))
    * SHA-3 (224, 256, 384, and 512-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/SHA-3))
    * RIPEMD (128, 160, 256, and 320-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/RIPEMD))
+   * Snefru (128, and 256-bit hashes with security level 4 or 8) ([Wikipedia](https://en.wikipedia.org/wiki/Snefru))
+   * Tiger (128, 160, and 192-bit hashes with 3 or 4 passes) ([Wikipedia](https://en.wikipedia.org/wiki/Tiger_(cryptography)))
+   * HAVAL (128, 160, 192, 224, and 256-bit hashes with 3 .. 5 passes) ([Wikipedia](https://en.wikipedia.org/wiki/HAVAL))
+   * Whirlpool (512-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/Whirlpool_(cryptography)))
