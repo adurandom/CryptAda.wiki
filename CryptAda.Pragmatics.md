@@ -172,3 +172,34 @@ begin
    -- FB_BE => 16#01020304#
 end;
 ```
+### Unpacking modular values
+Next subprograms allow to 'unpack' modular values into byte arrays. The subprograms provide an argument (Order) that allow to specify the order of the modular value's bytes into the array.
+
+```ada
+   function    Unpack(
+                  Packed         : in     Two_Bytes;
+                  Order          : in     Byte_Order := Little_Endian)
+      return   Unpacked_Two_Bytes;
+
+   function    Unpack(
+                  Packed         : in     Four_Bytes;
+                  Order          : in     Byte_Order := Little_Endian)
+      return   Unpacked_Four_Bytes;
+
+   function    Unpack(
+                  Packed         : in     Eight_Bytes;
+                  Order          : in     Byte_Order := Little_Endian)
+      return   Unpacked_Eight_Bytes;
+```
+**Example:**
+```ada
+declare
+   FB          : constant Four_Bytes := 16#01020304#;
+   BA_LE       : constant Byte_Array(1 .. 4) := Unpack(FB, Little_Endian);
+   BA_BE       : constant Byte_Array(1 .. 4) := Unpack(FB, Big_Endian);
+begin
+   -- The values of BA_LE and BA_BE are:
+   -- BA_LE => (16#04#, 16#03#, 16#02#, 16#01#)
+   -- BA_BE => (16#01#, 16#02#, 16#03#, 16#04#)
+end;
+```
