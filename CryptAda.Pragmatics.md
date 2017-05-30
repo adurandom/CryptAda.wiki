@@ -3,7 +3,7 @@ This package defines a set of types and operations on those types that are widel
 
 ## Types
 ### Basic modular types
-CryptAda.Pragmatics provides basic modular type definitions for 8, 16, 32 and 64 bit values based on those provided in the Interfaces package.
+The package provides basic modular type definitions for 8, 16, 32 and 64-bit values based on those provided in the Interfaces package.
 
 ```ada
 type Byte is new Interfaces.Unsigned_8;
@@ -22,7 +22,7 @@ type Four_Bytes_Array is array(Positive range <>) of Four_Bytes;
 type Eight_Bytes_Array is array(Positive range <>) of Eight_Bytes;
 ```
 ### Constrained array subtypes
-Next subtypes provide support for an easy conversion between modular types and the bytes that make up those modular values (see the subprograms Pack and Unpack below):
+Next subtypes provide support for extracting (unpacking) the bytes that conform the basic modular types and to build basic modular types from byte arrays (packing):
 
 ```ada
 subtype Unpacked_Two_Bytes is Byte_Array(1 .. 2);
@@ -40,7 +40,8 @@ type Four_Bytes_Array_Ptr is access all Four_Bytes_Array;
 type Eight_Bytes_Array_Ptr is access all Eight_Bytes_Array;
 ```
 ### Byte_Order
-Finally, the package provides an enumeration type Byte_Order, that identifies the order of bytes in Byte_Array values that will be converted to basic modular values or that are obtained from unpacking basic modular values. Byte_Order values are:
+Finally, the package provides an enumeration type, Byte_Order, that identifies the order of bytes in Byte_Array values that will be converted to basic modular values or that are obtained from unpacking basic modular values. Byte_Order values are:
+
 * **Little_Endian**. Significance of bytes in the byte array increases as the index of the array increases. The lower the index the less significance of the byte.
 * **Big_Endian**. Significance of bytes in the byte array decreases as the index of the array increases. The lower the index the greater the significance of bytes.
 
