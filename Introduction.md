@@ -13,3 +13,6 @@ At this time, and beyond some support functionality, **CryptAda** provides:
    * MD4 ([Wikipedia](https://en.wikipedia.org/wiki/MD4)). Implemented according [RFC 1320](https://tools.ietf.org/html/rfc1320)
    * MD5 ([Wikipedia](https://en.wikipedia.org/wiki/MD5)). Implemented according [RFC 1321](https://tools.ietf.org/html/rfc1321)
    * SHA-1 ([Wikipedia](https://en.wikipedia.org/wiki/SHA-1))
+   * SHA-2 (224, 256, 384, and 512-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/SHA-2))
+   * SHA-3 (224, 256, 384, and 512-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/SHA-3))
+   * RIPEMD (128, 160, 256, and 320-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/RIPEMD))
