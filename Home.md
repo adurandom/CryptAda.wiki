@@ -8,7 +8,7 @@
 * [Code Organization](https://github.com/adurandom/CryptAda/wiki/Code-Organization)
 
 ## CryptAda packages
-* CryptAda.Identification
+* [CryptAda.Identification](https://github.com/adurandom/CryptAda/wiki/CryptAda.Identification)
 * CryptAda.Exceptions
 * CryptAda.Names
 * [CryptAda.Pragmatics](https://github.com/adurandom/CryptAda/wiki/CryptAda.Pragmatics)
