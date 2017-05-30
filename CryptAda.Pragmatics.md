@@ -97,5 +97,49 @@ There are a number of subprograms that allow to obtain parts of modular values. 
 ### Making modular values
 Next subprograms allow to build modular values out of other modular values. These subprograms do not raise any exceptions. Since their definition is clear and straightforward no further description is provided.
 
+Argument names indicate the significance of the part (L => Low, H => High).
+
+```ada
+
+   function    Make_Two_Bytes(
+                  L              : in     Byte;
+                  H              : in     Byte)
+      return   Two_Bytes;
+
+   function    Make_Four_Bytes(
+                  LL             : in     Byte;
+                  LH             : in     Byte;
+                  HL             : in     Byte;
+                  HH             : in     Byte)
+      return   Four_Bytes;
+
+   function    Make_Four_Bytes(
+                  L              : in     Two_Bytes;
+                  H              : in     Two_Bytes)
+      return   Four_Bytes;
+
+   function    Make_Eight_Bytes(
+                  LLL            : in     Byte;
+                  LLH            : in     Byte;
+                  LHL            : in     Byte;
+                  LHH            : in     Byte;
+                  HLL            : in     Byte;
+                  HLH            : in     Byte;
+                  HHL            : in     Byte;
+                  HHH            : in     Byte)
+      return   Eight_Bytes;
+
+   function    Make_Eight_Bytes(
+                  LL             : in     Two_Bytes;
+                  LH             : in     Two_Bytes;
+                  HL             : in     Two_Bytes;
+                  HH             : in     Two_Bytes)
+      return   Eight_Bytes;
+
+   function    Make_Eight_Bytes(
+                  L              : in     Four_Bytes;
+                  H              : in     Four_Bytes)
+      return   Eight_Bytes;
+```ada
 
 
