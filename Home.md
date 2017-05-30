@@ -10,5 +10,5 @@
 ## CryptAda packages
 * [CryptAda.Identification](https://github.com/adurandom/CryptAda/wiki/CryptAda.Identification)
 * [CryptAda.Exceptions](https://github.com/adurandom/CryptAda/wiki/CryptAda.Exceptions)
-* CryptAda.Names
+* [CryptAda.Names](https://github.com/adurandom/CryptAda/wiki/CryptAda.Names)
 * [CryptAda.Pragmatics](https://github.com/adurandom/CryptAda/wiki/CryptAda.Pragmatics)
