@@ -4,5 +4,5 @@
 * [Legal notice](https://github.com/adurandom/CryptAda/wiki/Legal-notice)
 * [License](https://github.com/adurandom/CryptAda/wiki/License)
 * [Introduction](https://github.com/adurandom/CryptAda/wiki/Introduction)
-* [Third-party software]
+* [Third-party software](https://github.com/adurandom/CryptAda/wiki/Third-party-software)
 * [Code Organization](https://github.com/adurandom/CryptAda/wiki/Code-Organization)
