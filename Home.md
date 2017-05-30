@@ -11,4 +11,4 @@
 * CryptAda.Identification
 * CryptAda.Exceptions
 * CryptAda.Names
-* [CryptAda.Pragmatics](
+* [CryptAda.Pragmatics](https://github.com/adurandom/CryptAda/wiki/CryptAda.Pragmatics)
