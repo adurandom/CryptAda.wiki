@@ -167,6 +167,8 @@ declare
    FB_LE       : constant Four_Bytes := Pack(BA, Little_Endian);
    FB_BE       : constant Four_Bytes := Pack(BA, Big_Endian);
 begin
-
+   -- The values of FB_LE and FB_BE are:
+   -- FB_LE => 16#04030201#
+   -- FB_BE => 16#01020304#
 end;
 ```
