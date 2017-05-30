@@ -1,8 +1,15 @@
 # So what is implemented in **CryptAda**?
 At this time, and beyond some support functionality, **CryptAda** provides:
 
-* **Text encoders** that allow to encode binary information into text and to decode the text into the corresponding binary data. The text encoders currently implemented in CryptAda are:
+* **Text encoders** that allow to encode binary information into text and to decode the text into the corresponding binary data. The text encoders currently implemented in **CryptAda** are:
+
    * Hexadecimal text encoder. Encodes binary data into sequences of hexadecimal digits.
    * Base16 text encoder. Implemented according the [RFC 4648](https://tools.ietf.org/html/rfc4648)
    * Base64 text encoder. Implemented according the [RFC 4648](https://tools.ietf.org/html/rfc4648)
    * MIME encoder. Implemented according the [RFC 2045](https://tools.ietf.org/html/rfc2045)
+
+* [**Cryptographic hash functions**](https://en.wikipedia.org/wiki/Cryptographic_hash_function) that map data of arbitrary length into fixed length hashes. These functions are also known as message digests.
+   * MD2. Implemented according [RFC 1319](https://tools.ietf.org/html/rfc1319)
+   * MD4. Implemented according [RFC 1320](https://tools.ietf.org/html/rfc1320)
+   * MD5. Implemented according [RFC 1321](https://tools.ietf.org/html/rfc1321)
+   * SHA-1. FIPS-PUB-180 ([Wikipedia](https://en.wikipedia.org/wiki/SHA-1))
