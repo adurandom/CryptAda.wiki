@@ -40,3 +40,5 @@ At this time, and beyond some support functionality, **CryptAda** provides:
    * IDEA ([Wikipedia](https://en.wikipedia.org/wiki/International_Data_Encryption_Algorithm))
    * Twofish ([Wikipedia](https://en.wikipedia.org/wiki/Twofish))
 
+* [**Stream ciphers**](https://en.wikipedia.org/wiki/Stream_cipher)
+   * RC4 ([Wikipedia](https://en.wikipedia.org/wiki/RC4))
