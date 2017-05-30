@@ -23,3 +23,8 @@ At this time, and beyond some support functionality, **CryptAda** provides:
    * BLAKE-1 (224, 256, 384, and 512-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/BLAKE_(hash_function)))
    * BLAKE-2s ([Wikipedia](https://en.wikipedia.org/wiki/BLAKE_(hash_function)))
    * BLAKE-2b ([Wikipedia](https://en.wikipedia.org/wiki/BLAKE_(hash_function)))
+
+* [**Cryptographical secure random generators**](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator) that generate sequence of pseudorandom bytes.
+  * RSA Reference implementation.
+  * An experimental CryptAda RNG based on two hash algorithms.
+
