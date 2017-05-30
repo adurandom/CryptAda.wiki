@@ -1,5 +1,6 @@
-# CryptAda
-CryptAda is a library of cryptographic primitives written entirely in Ada. It is based on an old development, called AdaCF or Ada Cryptographic Framework coded in the early 2000. CryptAda is a continuous and evolving effort so changes are expected with a frequency that depends heavily on my free time.
+**CryptAda** is a library of cryptographic primitives written entirely in Ada. It is based on an old development, called [**AdaCF**](https://sourceforge.net/projects/adacf/) or **Ada Cryptographic Framework** coded in the early 2000. 
+
+**CryptAda** is a continuous and evolving effort so changes are expected with a frequency that depends heavily on my free time.
 
 Beyond some support packages, CryptAda provides (as of this writing) the following functionality:
 
