@@ -48,10 +48,54 @@ type Four_Bytes_Array_Ptr is access all Four_Bytes_Array;
 type Eight_Bytes_Array_Ptr is access all Eight_Bytes_Array;
 ```
 ### Byte_Order
-Finally the package provides an enumeration type Byte_Order, that identifies the order of bytes in Byte_Array values that will be converted to basic modular values or that are obtained from unpacking basic modular values. Byte_Order values are:
+Finally, the package provides an enumeration type Byte_Order, that identifies the order of bytes in Byte_Array values that will be converted to basic modular values or that are obtained from unpacking basic modular values. Byte_Order values are:
 * **Little_Endian**. Significance of bytes in the byte array increases as the index of the array increases. The lower the index the less significance of the byte.
 * **Big_Endian**. Significance of bytes in the byte array decreases as the index of the array increases. The lower the index the greater the significance of bytes.
 
 ```ada
 type Byte_Order is (Little_Endian, Big_Endian);
 ```
+
+## Subprograms
+### Obtaining parts of modular values
+There are a number of subprograms that allow to obtain parts of modular values. These subprograms are inlined for performance reasons and do not raise any exceptions. Since their definition is clear and straightforward no further description is provided.
+
+```ada
+   function    Lo_Nibble(
+                  B              : in     Byte)
+      return   Byte;
+
+   function    Hi_Nibble(
+                  B              : in     Byte)
+      return   Byte;
+
+   function    Lo_Byte(
+                  T              : in     Two_Bytes)
+      return   Byte;
+
+   function    Hi_Byte(
+                  T              : in     Two_Bytes)
+      return   Byte;
+
+   function    Lo_Two_Bytes(
+                  F              : in     Four_Bytes)
+      return   Two_Bytes;
+
+   function    Hi_Two_Bytes(
+                  F              : in     Four_Bytes)
+      return   Two_Bytes;
+
+   function    Lo_Four_Bytes(
+                  E              : in     Eight_Bytes)
+      return   Four_Bytes;
+
+   function    Hi_Four_Bytes(
+                  E              : in     Eight_Bytes)
+      return   Four_Bytes;
+```
+
+### Making modular values
+Next subprograms allow to build modular values out of other modular values. These subprograms do not raise any exceptions. Since their definition is clear and straightforward no further description is provided.
+
+
+
