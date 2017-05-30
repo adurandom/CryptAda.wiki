@@ -6,3 +6,9 @@
 * [Introduction](https://github.com/adurandom/CryptAda/wiki/Introduction)
 * [Third-party software](https://github.com/adurandom/CryptAda/wiki/Third-party-software)
 * [Code Organization](https://github.com/adurandom/CryptAda/wiki/Code-Organization)
+
+## CryptAda packages
+* CryptAda.Identification
+* CryptAda.Exceptions
+* CryptAda.Names
+* [CryptAda.Pragmatics](
