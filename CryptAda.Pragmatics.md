@@ -1,6 +1,5 @@
-# CryptAda.Pragmatics
 ## Overview
-This package contains definitions a set of basic types and operations on those types that are widely used along the library.
+This package defines a set of types and operations on those types that are widely used along the library. Next sections describe the types used and the operations on those types.
 
 ## Types
 ### Basic modular types
