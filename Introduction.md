@@ -20,3 +20,6 @@ At this time, and beyond some support functionality, **CryptAda** provides:
    * Tiger (128, 160, and 192-bit hashes with 3 or 4 passes) ([Wikipedia](https://en.wikipedia.org/wiki/Tiger_(cryptography)))
    * HAVAL (128, 160, 192, 224, and 256-bit hashes with 3 .. 5 passes) ([Wikipedia](https://en.wikipedia.org/wiki/HAVAL))
    * Whirlpool (512-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/Whirlpool_(cryptography)))
+   * BLAKE-1 (224, 256, 384, and 512-bit hashes) ([Wikipedia](https://en.wikipedia.org/wiki/BLAKE_(hash_function)))
+   * BLAKE-2s ([Wikipedia](https://en.wikipedia.org/wiki/BLAKE_(hash_function)))
+   * BLAKE-2b ([Wikipedia](https://en.wikipedia.org/wiki/BLAKE_(hash_function)))
