@@ -144,8 +144,29 @@ Argument names indicate the significance of the part (L => Low, H => High).
 ### Packing byte arrays
 Next subprograms allow to 'pack' byte arrays' bytes into modular values. The subprograms provide an argument (Order) that allow to specify the significance of the bytes into the resulting modular value.
 
-```
-Example:
+```ada
+   function    Pack(
+                  Unpacked       : in     Unpacked_Two_Bytes;
+                  Order          : in     Byte_Order := Little_Endian)
+      return   Two_Bytes;
 
-```
+   function    Pack(
+                  Unpacked       : in     Unpacked_Four_Bytes;
+                  Order          : in     Byte_Order := Little_Endian)
+      return   Four_Bytes;
 
+   function    Pack(
+                  Unpacked       : in     Unpacked_Eight_Bytes;
+                  Order          : in     Byte_Order := Little_Endian)
+      return   Eight_Bytes;
+```
+**Example:**
+```ada
+declare
+   BA          : constant Byte_Array(1 .. 4) := (16#01#, 16#02#, 16#03#, 16#04#);
+   FB_LE       : constant Four_Bytes := Pack(BA, Little_Endian);
+   FB_BE       : constant Four_Bytes := Pack(BA, Big_Endian);
+begin
+
+end;
+```
