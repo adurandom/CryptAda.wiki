@@ -3,4 +3,4 @@
 ## Resources
 * [Legal notice](https://github.com/adurandom/CryptAda/wiki/Legal-notice)
 * [License](https://github.com/adurandom/CryptAda/wiki/License)
-* Introduction
+* [Introduction](https://github.com/adurandom/CryptAda/wiki/Introduction)
