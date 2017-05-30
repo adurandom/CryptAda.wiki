@@ -1,0 +1,49 @@
+# CryptAda.Pragmatics
+## Overview
+This package contains definitions a set of basic types and operations on those types that are widely used along the library.
+
+## Types
+### Basic modular types
+CryptAda.Pragmatics provides basic modular type definitions for 8, 16, 32 and 64 bit values based on those provided in the Interfaces package.
+
+```ada
+type Byte is new Interfaces.Unsigned_8;
+type Two_Bytes is new Interfaces.Unsigned_16;
+type Four_Bytes is new Interfaces.Unsigned_32;
+type Eight_Bytes is new Interfaces.Unsigned_64;
+```
+
+### Unconstrained array types
+The package includes definitions of unconstrained, Positive indexed array types for the basic modular types:
+
+```ada
+type Byte_Array is array(Positive range <>) of Byte;
+pragma Pack(Byte_Array);
+
+type Two_Bytes_Array is array(Positive range <>) of Two_Bytes;
+pragma Pack(Two_Bytes_Array);
+
+type Four_Bytes_Array is array(Positive range <>) of Four_Bytes;
+pragma Pack(Four_Bytes_Array);
+
+type Eight_Bytes_Array is array(Positive range <>) of Eight_Bytes;
+pragma Pack(Eight_Bytes_Array);
+```
+### Constrained array subtypes
+Next subtypes provide support for an easy conversion between modular types and the bytes that make up those modular values:
+
+```ada
+subtype Unpacked_Two_Bytes is Byte_Array(1 .. 2);
+subtype Unpacked_Four_Bytes is Byte_Array(1 .. 4);
+subtype Unpacked_Eight_Bytes is Byte_Array(1 .. 8);
+```
+
+### Access to modular array values
+The package also include a set of access types to basic modular array values.
+
+```ada
+type Byte_Array_Ptr is access all Byte_Array;
+type Two_Bytes_Array_Ptr is access all Two_Bytes_Array;
+type Four_Bytes_Array_Ptr is access all Four_Bytes_Array;
+type Eight_Bytes_Array_Ptr is access all Eight_Bytes_Array;
+```
