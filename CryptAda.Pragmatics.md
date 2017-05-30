@@ -30,7 +30,7 @@ type Eight_Bytes_Array is array(Positive range <>) of Eight_Bytes;
 pragma Pack(Eight_Bytes_Array);
 ```
 ### Constrained array subtypes
-Next subtypes provide support for an easy conversion between modular types and the bytes that make up those modular values:
+Next subtypes provide support for an easy conversion between modular types and the bytes that make up those modular values (see the subprograms Pack and Unpack below):
 
 ```ada
 subtype Unpacked_Two_Bytes is Byte_Array(1 .. 2);
@@ -46,4 +46,12 @@ type Byte_Array_Ptr is access all Byte_Array;
 type Two_Bytes_Array_Ptr is access all Two_Bytes_Array;
 type Four_Bytes_Array_Ptr is access all Four_Bytes_Array;
 type Eight_Bytes_Array_Ptr is access all Eight_Bytes_Array;
+```
+### Byte_Order
+Finally the package provides an enumeration type Byte_Order, that identifies the order of bytes in Byte_Array values that will be converted to basic modular values or that are obtained from unpacking basic modular values. Byte_Order values are:
+* **Little_Endian**. Significance of bytes in the byte array increases as the index of the array increases. The lower the index the less significance of the byte.
+* **Big_Endian**. Significance of bytes in the byte array decreases as the index of the array increases. The lower the index the greater the significance of bytes.
+
+```ada
+type Byte_Order is (Little_Endian, Big_Endian);
 ```
