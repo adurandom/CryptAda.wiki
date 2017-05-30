@@ -17,16 +17,9 @@ The package includes definitions of unconstrained, Positive indexed array types 
 
 ```ada
 type Byte_Array is array(Positive range <>) of Byte;
-pragma Pack(Byte_Array);
-
 type Two_Bytes_Array is array(Positive range <>) of Two_Bytes;
-pragma Pack(Two_Bytes_Array);
-
 type Four_Bytes_Array is array(Positive range <>) of Four_Bytes;
-pragma Pack(Four_Bytes_Array);
-
 type Eight_Bytes_Array is array(Positive range <>) of Eight_Bytes;
-pragma Pack(Eight_Bytes_Array);
 ```
 ### Constrained array subtypes
 Next subtypes provide support for an easy conversion between modular types and the bytes that make up those modular values (see the subprograms Pack and Unpack below):
