@@ -28,4 +28,11 @@ At this time, and beyond some support functionality, **CryptAda** provides:
   * RSA Reference implementation.
   * An experimental CryptAda RNG based on two hash algorithms.
 
-* [**Symmetric block ciphers**](https://en.wikipedia.org/wiki/Block_cipher)
+* [**Block ciphers**](https://en.wikipedia.org/wiki/Block_cipher)
+   * DES ([Wikipedia](https://en.wikipedia.org/wiki/Data_Encryption_Standard))
+   * DESX ([Wikipedia] (https://en.wikipedia.org/wiki/DES-X))
+   * DES2X
+   * TDEA (Triple DES EDE) ([Wikipedia] (https://en.wikipedia.org/wiki/Triple_DES))
+   * CAST-128 ([Wikipedia] (https://en.wikipedia.org/wiki/CAST-128))
+   * [AES] (https://en.wikipedia.org/wiki/Advanced_Encryption_Standard)
+
