@@ -23,13 +23,14 @@
   * [Make_Empty](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#make_empty)
   * [List_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_text)
   * [Text_2_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#text_2_list)
-  * [List_2_text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_2_text)
+  * [List_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_2_text)
   * [Is_Equal](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#is_equal)
   * [Delete](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#delete)
   * [Get_List_Kind](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#get_list_kind)
   * [Get_Item_Kind](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#get_item_kind)
   * [Splice](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#splice)
   * [Concatenate](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#concatenate)
+  * [Extract_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#extract_list)
 
 ## Overview
 ### Lists
@@ -445,3 +446,24 @@ This procedure concatenates the current list of `Back` at the end of the current
 * **CryptAda_List_Kind_Error** if current lists of `Front` and `Back` are not of the same kind and neither of them is empty.
 * **CryptAda_Named_List_Error** if current lists of `Front` and `Back` are both named and contain an item with the same name.
 * **CryptAda_Overflow_Error** if the concatenation result will exceed the maximum number of items allowed for a List object.
+
+### Extract_List
+#### Specification
+```ada
+   procedure   Extract_List(
+                  From_List      : in     List'Class;
+                  Start_Position : in     Position_Count;
+                  End_Position   : in     Position_Count;
+                  Result         : in out List'Class);
+```
+#### Purpose
+This procedure extracts a sequence of items from the current list of `From_List`, forming a new list from them. The items to be extracted are those in the positions from `Start_Position` through `End_Position` inclusive. The procedure copies the items `From_List` to `Result` leaving `From_List` unmodified. Subsequent modifications to the value of `From_List` or `Result` will not affect either of the other (unmodified) lists.
+
+#### Arguments
+* **From_List**. List object from whose current linear list the items are to be extracted.
+* **Start_Position**. Position of the first item to extract.
+* **End_Position**. Position of the last item to extract.
+* **Result**. List object which will contain the extract result.
+
+#### Exceptions
+* **CryptAda_Index_Error** if `Start_Position` or `End_Position` are greater than the number of items in `From_List` or if `Start_Position` is greater than `End_Position`.
