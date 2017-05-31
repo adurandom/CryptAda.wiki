@@ -221,4 +221,58 @@ begin
 end;
 ```
 
+### List_2_Text
+#### Specification
+```ada
+   function    List_2_Text(
+                  The_List       : in     List'Class)
+      return   List_Text;
+```
+#### Purpose
+This function returns the text representation of `The_List` current linear list.
+
+#### Arguments
+* **The_List**. List whose current linear list text representation is to be returned.
+
+#### Returned value
+List_Text value containing the text representation of `The_List` current linear list.
+
+#### Exceptions
+None.
+
+### Is_Equal
+#### Specification
+```ada
+   function    Is_Equal(
+                  Left           : in     List'Class;
+                  Right          : in     List'Class)
+      return   Boolean;
+```
+#### Purpose
+This function compares for equality the current linear lists of two list objects returning the result of the equality test.
+
+Two linear lists are equal if and only if:
+1. both lists are of the same kind (i.e., named, unnamed or empty), and
+1. both lists contain the same number of list items, and
+1. in the case of named lists, for each position in the list, the names of the list items at this position are equal under identifier-equality, and
+1. for each position in the list, the values of the list items at this position are of the same kind and are equal according to the appropriate form of equality (as described above), i.e.:
+   * for identifier items, identifier equality of the identifier text forms and, in the case of two enumerated identifier items, equality of enumeration positions as well;
+   * for string items, string equality;
+   * for integer items, integer equality;
+   * for floating point items, floating point equality;
+   * for list items (whose values are in turn lists), list equality as defined in this rule.
+
+Care should be taken when comparing lists containing floating point items.
+
+#### Arguments
+* **Left**. First list object whose current linear list is to be compared.
+* **Right**. Second list object whose current linear list is to be compared.
+
+#### Returned value
+Boolean value indicating the result of the equality test.
+
+#### Exceptions
+None.
+
+
 
