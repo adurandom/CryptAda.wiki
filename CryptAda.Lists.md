@@ -274,5 +274,34 @@ Boolean value indicating the result of the equality test.
 #### Exceptions
 None.
 
+### Delete
+#### Specification
+```ada
+   procedure   Delete(
+                  From_List      : in out List'Class;
+                  At_Position    : in     Position_Count);
 
+   procedure   Delete(
+                  From_List      : in out List'Class;
+                  Item_Name      : in     Identifier'Class);
 
+   procedure   Delete(
+                  From_List      : in out List'Class;
+                  Item_Name      : in     Identifier_Text);
+```
+#### Purpose
+Deletes a specified item from the current linear list of a list object. Three overloaded procedures are provided that allow to identify the item to delete by position (for both named and unnamed lists) or by name (for named lists) by using either an `Identifier` object or an `Identifier_Text` value.
+
+#### Arguments
+* **From_List**. List object from which the designated item is to be deleted.
+* **At_Position**. (First overloaded form) Position_Count value that specifies the position of the item to delete.
+* **Item_Name**. (Second overloaded form) Identifier object with the name of the item to delete.
+* **Item_Name**. (Third overloaded form) Identifier_Text value with the name of the item to delete.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if `From_List` current list is Empty.
+* **CryptAda_Index_Error** if `At_Position` is not a valid position in `From_List`.
+* **CryptAda_Syntax_Error** if the Identifier_Text (third overloaded form) does not conform the syntax for identifiers.
+* **CryptAda_Identifier_Error** if the identifier (second overloaded form) is a null identifier.
+* **CryptAda_Named_List_Error** (second or third overloaded forms) if `From_List` is an unnamed list.
+* **CryptAda_Item_Not_Found_Error** (second or third overloaded forms) if `From_List` current list does not contain an item with `Item_Name`.
