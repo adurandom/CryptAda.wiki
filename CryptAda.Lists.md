@@ -158,3 +158,14 @@ Since Identifier is a limited private type, there is no implicitly defined equal
 ```
 
 This type is used in external representation of identifiers.
+
+## Subprograms
+### Copy_List
+#### Specification
+```ada
+   procedure   Copy_List(
+                  From           : in     List'Class;
+                  To             : in out List'Class);
+```
+#### Purpose
+
