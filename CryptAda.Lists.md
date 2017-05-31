@@ -1,12 +1,15 @@
 ## Contents
 * [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#overview)
   * [Lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#lists)
-  * [List items]https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list-items
+  * [List items](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list-items)
   * [Identifier values](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#identifier-values)
   * [Outermost and current lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#outermost-and-current-lists)
   * [Summary of operations on lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#summary-of-operations-on-lists)
   * [Text representations of lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#text-representation-of-lists)
   * [Sources](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#sources)
+* [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#constants)
+* [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#types)
+* [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#subprograms)
 
 ## Overview
 ### Lists
