@@ -1,5 +1,5 @@
 ## Overview
-This package is adapted from MIL-STD-1838A (CAISA) CAIS_List_Management.
+This package is adapted from MIL-STD-1838A (CAIS-A) CAIS_List_Management.
 
 ### Lists
 Linear lists are used in **CryptAda** mainly to standardize the parameter passing to algorithms and factories. A linear list is a linearly ordered set of data elements called list items. Each list item has an item value. A list item may also have an item name, in which case it is called a named item; if a list item has no item name, it is called an unnamed item.
