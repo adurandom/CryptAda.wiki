@@ -37,4 +37,9 @@ For convenience, a String representation (restricted to strings with the syntax 
 
 ```
 list ::=              empty_list | unnamed_list | named_list
+empty_list ::=        ()
+unnamed_list ::=      (item_value {,item_value})
+named_list ::=        (named_item {, named_item})
+named_item ::=        item_name => item_value
+item_value ::=        list | quoted_string | identifier | integer_literal | float_literal
 ```
