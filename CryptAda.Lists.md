@@ -1,10 +1,43 @@
 ## Overview
+### Lists
 Linear lists are used in **CryptAda** mainly to standardize the parameter passing to algorithms and factories. A linear list is a linearly ordered set of data elements called list items. Each list item has an item value. A list item may also have an item name, in which case it is called a named item; if a list item has no item name, it is called an unnamed item.
 
 There are three kinds of linear lists: empty lists, named lists, and unnamed lists. An empty list is a linear list that contains no items. Such a list is not considered to be either named or unnamed. A named list is a non-empty linear list that contains only named items; the names of distinct items in a named list must be distinct. An unnamed list is a non-empty linear list that contains only unnamed items. The values of type `List_Kind` enumerate these three kinds of lists.
 
+### List Items
 There are five basic kinds of list items, discriminated on the kind of values they can have: strings, integers, floating point numbers, identifiers and linear lists. The values of type `Item_Kind` enumerate these five kinds of list items. The actual, internal types of list item values are not specified. The means to manipulate these internal values are provided by explicit, external types (or generic type parameters) used by the subprograms in this package and their children packages.
 
+### Identifier values
 Identifier values of list items occur in three different forms which are represented by three different external types at the subprograms: an identifier form represented by the limited private type `Identifier`, an identifier text form represented by the type `Identifier_Text` (a subtype of `String` restricted to the syntax of Ada identifiers) and an enumeration form represented by an Ada enumeration type.
 
 The interfaces for manipulating identifier items using the identifier form and the identifier text form are defined in package `CryptAda.Lists.Identifier_Item`. The interfaces for manipulating the identifier item values in an enumeration form are defined by the generic package `CryptAda.Lists.Enumeration_Item` which must be instantiated with the enumeration type.
+
+Lists are represented by the limited private type `List`. Every List object includes a single, outermost linear list which may contain a nested list structure (list with list items containing list items, etc) and, in order to work with such a nested structure, each list object provides a 'current list' which may or may not be the same list as the outermost list. Most operations on lists are on the 'current list'.
+
+The initial value of list objects is the empty list. When a list is empty, its outermost and current list are both empty.
+
+1. extracting values of items in a linear list,
+2. extracting contiguous sequences of items from a linear list,
+3. replacing or changing values of items in a linear list, and
+4. inserting new items into a linear list.
+They also include operations which change the designation of the current linear list of a
+LIST_TYPE value, such as:
+1. making a nested sublist of the current linear list the (new) current linear list, and
+Z. making the linear list containing the current linear list the (new) current linear list.
+These two kinds of operations (linear list manipulations and current linear list designations)
+are independent in the following sense: linear list manipulations do not change the designation
+of the current linear list of a LIST_TYPE value and current linear list designations
+applied to a LIST_TYPE value do not change the nested list structure being represented.
+39
+For convenience, a STRING-valued external representation (restricted to strings with the
+syntax given in Table XXXVII) is defined for linear lists.
+31
+32
+33
+34
+35
+36
+37
+38
+40
+748
