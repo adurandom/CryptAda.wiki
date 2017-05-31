@@ -9,6 +9,8 @@
   * [Sources](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#sources)
 * [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#constants)
 * [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#types)
+  * [List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list)
+  * [List_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list-text)
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#subprograms)
 
 ## Overview
