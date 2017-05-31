@@ -43,8 +43,15 @@ named_list ::=        (named_item {, named_item})
 named_item ::=        item_name => item_value
 item_value ::=        list | quoted_string | identifier | integer_literal | float_literal
 ```
-Whitespace (' ', HT, VT, CR, LF, and FF) in between list tokens is allowed. Some Examples of lists in text forms are provided below:
+**Notes:**
+1. Whitespace (' ' + HT .. CR) is allowed between any two given tokens, before the beginnig of list token, and after the end of list token.
+1. Identifiers (either as names or values) must conform the Ada syntax rules for identifiers and must not be Ada reserved words.
+1. Identifier comparison is case unsensitive but identifiers, both as names or values preserve the case.
+1. Not two items with the same name are allowed in a named list.
+1. String values are quoted a quote character inside a string value must be escaped in the usual Ada way (by putting another '"' together).
+1. Numeric values must meet the Ada numeric value syntax. Numeric values are obtained by using the Get procedures of Ada.Text_IO.Float_IO and Ada.Text_IO.Integer_IO. If Data_Error is raised this procedure will propagate it as a CryptAda_Syntax_Error.
 
+**Examples:**
 ```ada
 declare
    LT1      : constant String := " (    ) "; -- Empty list
@@ -57,5 +64,3 @@ begin
    null;
 end;
 ```
-### Parsing List_Text
-To parsing integer or float items from list texts CryptAda uses the corresponding Get procedures of Ada.Text_IO children packages, so any representation accepted by these subprograms is acceptable (for example, could be used based literals like 16#FFFF#).
