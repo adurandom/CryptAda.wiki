@@ -74,6 +74,9 @@ The package declares the next public constants that set the maximum number of it
 
 ## Types
 ### List
+```ada
+   type List is tagged limited private;
+```
 This is the type that represent the lists. Is a limited private type so no equality tests are implicitly provided. The package contains subprograms to test List equality which is defined according the following rule:
 
 Two linear lists are equal if and only if:
@@ -89,51 +92,39 @@ Two linear lists are equal if and only if:
 
 Equality of lists involving floating point items should be applied with considerable caution and awareness of all the issues documented in [1815A], Section 4.5.7, regarding the accuracy of relational operations with real operands.
 
+### List_Text
 ```ada
-   type List is tagged limited private;
-```
-List_Text
-
-   --[List_Text]----------------------------------------------------------------
-   -- Type for list text representations.
-   -----------------------------------------------------------------------------
-
    subtype List_Text is String;
+```
+Type for text representation of List objects.
 
-   --[List_Size]----------------------------------------------------------------
-   -- Type for size (number of items) in a list
-   -----------------------------------------------------------------------------
-
+### List_Size
+```ada
    type List_Size is new Natural range 0 .. List_Length;
+```
+Type for list size (number of items).
 
-   --[Position_Count]-----------------------------------------------------------
-   -- Type for positions of items in Lists.
-   -----------------------------------------------------------------------------
-
+### Position_Count
+```ada
    subtype Position_Count is List_Size range 1 .. List_Size'Last;
+```
+This type is used for accessing list items by position.
 
-   --[Insert_Count]-------------------------------------------------------------
-   -- Type for insertion points of items in lists.
-   -----------------------------------------------------------------------------
-
+### Insert_Count
+```ada
    subtype Insert_Count is List_Size range 0 .. List_Size'Last - 1;
+```
+Insert_Count is used to set the insertion position of an item in Insert operations.
 
-   --[List_Kind]----------------------------------------------------------------
-   -- Type that identifies the list kind.
-   --
-   -- Empty          Empty lists are lists without any items.
-   -- Unnamed        Unnamed lists are lists in which elements are accessed by
-   --                position.
-   -- Named          Named lists are lists in which any element is identified
-   --                by a identifier.
-   -----------------------------------------------------------------------------
+### List_Kind
+```ada
+   type List_Kind is (Empty, Unnamed, Named);
+```
+Enumeration that identifies the list kind:
+* Empty. List that does not contain any item.
+* Unnamed. List where items are not named and access to the items is by position.
+* Named. List containing named items, access to those items is either by position or by name.
 
-   type List_Kind is
-      (
-         Empty,
-         Unnamed,
-         Named
-      );
 
    --[Item_Kind]----------------------------------------------------------------
    -- Type that identifies the different kind of items a list can hold.
