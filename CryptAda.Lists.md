@@ -106,7 +106,7 @@ begin
 end;
 ```
 ### Sources
-This packaga and all children packages are adapted from MIL-STD-1838A (CAIS-A) CAIL_List_Management package.
+This packaga and all children packages are adapted from MIL-STD-1838A (CAIS-A) CAIS_List_Management package.
 
 ## Constants
 The package declares the next public constants that set the maximum number of items a linear list could contain and the maximum allowed identifier length. These values are arbitrary and could be changed if need arose:
