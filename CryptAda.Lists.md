@@ -1,6 +1,14 @@
-## Overview
-This package is adapted from MIL-STD-1838A (CAIS-A) CAIS_List_Management.
+## Contents
+* Overview
+  * Lists
+  * List_Items
+  * Identifier values
+  * Outermost and current lists
+  * Summary of operations on lists
+  * Text representations of lists
+  * Sources
 
+## Overview
 ### Lists
 Linear lists are used in **CryptAda** mainly to standardize the parameter passing to algorithms and factories. A linear list is a linearly ordered set of data elements called list items. Each list item has an item value. A list item may also have an item name, in which case it is called a named item; if a list item has no item name, it is called an unnamed item.
 
@@ -66,6 +74,9 @@ begin
    null;
 end;
 ```
+### Sources
+This packaga and all children packages are adapted from MIL-STD-1838A (CAIS-A) CAIL_List_Management package.
+
 ## Constants
 The package declares the next public constants that set the maximum number of items a linear list could contain and the maximum allowed identifier length. These values are arbitrary and could be changed if need arose:
 
