@@ -57,3 +57,5 @@ begin
    null;
 end;
 ```
+### Parsing List_Text
+To parsing integer or float items from list texts CryptAda uses the corresponding Get procedures of Ada.Text_IO children packages, so any representation accepted by these subprograms is acceptable (for example, could be used based literals like 16#FFFF#).
