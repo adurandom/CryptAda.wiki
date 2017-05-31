@@ -43,3 +43,15 @@ named_list ::=        (named_item {, named_item})
 named_item ::=        item_name => item_value
 item_value ::=        list | quoted_string | identifier | integer_literal | float_literal
 ```
+Whitespace (' ', HT, VT, CR, LF, and FF) in between list tokens is allowed. Some Examples of lists in text forms are provided below:
+
+```ada
+declare
+   LT1      : constant String := " (    ) "; -- Empty list
+   LT2      : constant String := "(Antonio, Duran)"; -- Unnamed list (two identifier items).   
+   LT3      : constant String := "(""Antonio"", ""Duran"")"; -- Unnamed list (two string items note double double quotes).   
+   LT4      : constant String := "(Name => ""Antonio"", Age => 53, Height => 1.79, Languages => (Spanish, English))";
+begin
+   null;
+end;
+```
