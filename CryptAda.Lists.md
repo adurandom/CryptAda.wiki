@@ -168,4 +168,10 @@ This type is used in external representation of identifiers.
                   To             : in out List'Class);
 ```
 #### Purpose
+Copies the items in From's current list to To. After copy, the current list in To is set to the outermost list. Subsequent modifications on either list will not affect the other list.
 
+#### Arguments
+* **From**. Source list of the copy.
+* **To**. Target list of the copy.
+#### Exceptions
+* **CryptAda_Storage_Error** if an error is raised when allocating space for the copied items.
