@@ -177,3 +177,37 @@ Copies the items in From's current list to To. After copy, the current list in T
 * **To**. Target list of the copy.
 #### Exceptions
 * **CryptAda_Storage_Error** if an error is raised when allocating space for the copied items.
+
+### Make_Empty
+#### Specification
+```ada
+   procedure   Make_Empty(
+                  The_List       : in out List'Class);
+```
+#### Purpose
+This procedure makes the outermost linear list (which becomes the current linear list) the empty list. The procedure frees the memory allocated for the list items.
+
+#### Arguments
+* **The_List**. List to make empty.
+#### Exceptions
+None.
+
+### Text_2_List
+#### Specification
+```ada
+   procedure   Text_2_List(
+                  From_Text      : in     List_Text;
+                  To_List        : in out List'Class);
+```
+#### Purpose
+This procedure converts the text representation of a list into the private list representation. It establishes the current (and outermost) linear list of `To_List` to be a named, unnamed, or empty list. The individual list items are classified according to their text representation. Whitespace is allowed between syntactic elements in the value of the parameter `From_Text`.
+
+#### Arguments
+* **From_Text**. Text representation that is converted to list.
+* **To_List**. The list, that after the conversion will hold the items in the text representation. Its current list will be the outermost list.
+#### Exceptions
+* **CryptAda_Storage_Error** if an error is raised when allocating space for the list items items.
+* **CryptAda_Syntax_Error** if `From_Text` is not a syntactically correct list text.
+* **CryptAda_Overflow_Error** if `From_Text` exceeds the maximum number of items for a list.
+
+
