@@ -205,9 +205,20 @@ This procedure converts the text representation of a list into the private list 
 #### Arguments
 * **From_Text**. Text representation that is converted to list.
 * **To_List**. The list, that after the conversion will hold the items in the text representation. Its current list will be the outermost list.
+
 #### Exceptions
 * **CryptAda_Storage_Error** if an error is raised when allocating space for the list items items.
 * **CryptAda_Syntax_Error** if `From_Text` is not a syntactically correct list text.
 * **CryptAda_Overflow_Error** if `From_Text` exceeds the maximum number of items for a list.
+
+#### Examples
+```ada
+declare
+   LT      : constant List_Text := "(Hello => Hi, World => ""Earth"")";
+   L       : List;
+begin
+   Text_2_List(LT, L);
+end;
+```
 
 
