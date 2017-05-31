@@ -51,6 +51,8 @@ declare
    LT2      : constant String := "(Antonio, Duran)"; -- Unnamed list (two identifier items).   
    LT3      : constant String := "(""Antonio"", ""Duran"")"; -- Unnamed list (two string items note double double quotes).   
    LT4      : constant String := "(Name => ""Antonio"", Age => 53, Height => 1.79, Languages => (Spanish, English))";
+   -- LT4 is a text representation of a named list containing a String item (Name), an integer item (Age), a float
+   -- item (Height) and a list item (Languages) which is an unnamed list with two items which are Identifiers.
 begin
    null;
 end;
