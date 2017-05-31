@@ -1,6 +1,6 @@
 ## Contents
-* Overview
-  * Lists
+* [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#overview)
+  * [Lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#lists)
   * List_Items
   * Identifier values
   * Outermost and current lists
