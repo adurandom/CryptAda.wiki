@@ -12,23 +12,27 @@ Identifier values of list items occur in three different forms which are represe
 
 The interfaces for manipulating identifier items using the identifier form and the identifier text form are defined in package `CryptAda.Lists.Identifier_Item`. The interfaces for manipulating the identifier item values in an enumeration form are defined by the generic package `CryptAda.Lists.Enumeration_Item` which must be instantiated with the enumeration type.
 
+### Outermost and Current Lists
 Lists are represented by the limited private type `List`. Every List object includes a single, outermost linear list which may contain a nested list structure (list with list items containing list items, etc) and, in order to work with such a nested structure, each list object provides a 'current list' which may or may not be the same list as the outermost list. Most operations on lists are on the 'current list'.
 
+### Summary of operations on Lists
 The initial value of list objects is the empty list. When a list is empty, its outermost and current list are both empty.
 
-1. extracting values of items in a linear list,
-2. extracting contiguous sequences of items from a linear list,
-3. replacing or changing values of items in a linear list, and
-4. inserting new items into a linear list.
-They also include operations which change the designation of the current linear list of a
-LIST_TYPE value, such as:
-1. making a nested sublist of the current linear list the (new) current linear list, and
-Z. making the linear list containing the current linear list the (new) current linear list.
-These two kinds of operations (linear list manipulations and current linear list designations)
-are independent in the following sense: linear list manipulations do not change the designation
-of the current linear list of a LIST_TYPE value and current linear list designations
-applied to a LIST_TYPE value do not change the nested list structure being represented.
-39
+The package `CryptAda.Lists` provides interfaces for:
+
+* extracting values of items in a linear list,
+* extracting contiguous sequences of items from a linear list,
+* replacing or changing values of items in a linear list, and
+* inserting new items into a linear list.
+
+They also include operations which change the designation of the current linear list of a List value, such as:
+
+* making a nested sublist of the current linear list the (new) current linear list, and
+* making the linear list containing the current linear list the (new) current linear list.
+
+These two kinds of operations (linear list manipulations and current linear list designations) are independent in the following sense: linear list manipulations do not change the designation of the current linear list of a List value and current linear list designations applied to a List value do not change the nested list structure being represented.
+
+### Text representation of lists
 For convenience, a STRING-valued external representation (restricted to strings with the
 syntax given in Table XXXVII) is defined for linear lists.
 31
