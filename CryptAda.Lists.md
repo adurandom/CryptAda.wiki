@@ -44,7 +44,7 @@ named_item ::=        item_name => item_value
 item_value ::=        list | quoted_string | identifier | integer_literal | float_literal
 ```
 **Notes:**
-1. Whitespace (' ' + HT .. CR) is allowed between any two given tokens, before the beginnig of list token, and after the end of list token.
+1. Whitespace (' ' + HT .. CR) is allowed between any two given tokens, before the beginning of list token, and after the end of list token.
 1. Identifiers (either as names or values) must conform the Ada syntax rules for identifiers and must not be Ada reserved words.
 1. Identifier comparison is case unsensitive but identifiers, both as names or values preserve the case.
 1. Not two items with the same name are allowed in a named list.
@@ -63,4 +63,11 @@ declare
 begin
    null;
 end;
+```
+## Constants
+The package declares the next public constants that set the maximum number of items a linear list could contain and the maximum allowed identifier length. These values are arbitrary and could be changed if need arose:
+
+```ada
+   List_Length                   : constant Positive := 4096;
+   Identifier_Max_Length         : constant Positive := 256;
 ```
