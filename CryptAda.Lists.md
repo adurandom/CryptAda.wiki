@@ -290,7 +290,9 @@ None.
                   Item_Name      : in     Identifier_Text);
 ```
 #### Purpose
-Deletes a specified item from the current linear list of a list object. Three overloaded procedures are provided that allow to identify the item to delete by position (for both named and unnamed lists) or by name (for named lists) by using either an `Identifier` object or an `Identifier_Text` value.
+Deletes a specified item from the current linear list of a list object. 
+
+Three overloaded procedures are provided that allow to identify the item to delete by position (for both named and unnamed lists) or by name (for named lists) by using either an `Identifier` object or an `Identifier_Text` value.
 
 #### Arguments
 * **From_List**. List object from which the designated item is to be deleted.
@@ -303,5 +305,64 @@ Deletes a specified item from the current linear list of a list object. Three ov
 * **CryptAda_Index_Error** if `At_Position` is not a valid position in `From_List`.
 * **CryptAda_Syntax_Error** if the Identifier_Text (third overloaded form) does not conform the syntax for identifiers.
 * **CryptAda_Identifier_Error** if the identifier (second overloaded form) is a null identifier.
-* **CryptAda_Named_List_Error** (second or third overloaded forms) if `From_List` is an unnamed list.
+* **CryptAda_Named_List_Error** (second or third overloaded forms) if `From_List` current list is an unnamed list.
 * **CryptAda_Item_Not_Found_Error** (second or third overloaded forms) if `From_List` current list does not contain an item with `Item_Name`.
+
+### Get_List_Kind
+#### Specification
+```ada
+   function    Get_List_Kind(
+                  Of_List        : in        List'Class)
+      return   List_Kind;
+```
+#### Purpose
+This function returns the kind of list of a the current linear list of a given `List` object.
+
+#### Arguments
+* **Of_List**. List object whose current linear list kind is to be returned.
+
+#### Returned value
+List_Kind enumeration value that identifies the kind of the current linear list `Of_List`.
+
+#### Exceptions
+None.
+
+### Get_Item_Kind
+#### Specification
+```ada
+   function    Get_Item_Kind(
+                  In_List        : in     List'Class;
+                  At_Position    : in     Position_Count)
+      return   Item_Kind;
+
+   function    Get_Item_Kind(
+                  In_List        : in     List'Class;
+                  Item_Name      : in     Identifier'Class)
+      return   Item_Kind;
+
+   function    Get_Item_Kind(
+                  In_List        : in     List'Class;
+                  Item_Name      : in     Identifier_Text)
+      return   Item_Kind;
+```
+#### Purpose
+These functions return the kind of a specified item that belongs to the current linear list of a given `List` object.
+
+Three overloaded functions are provided that allow to query the kind of the item by position (for both named and unnamed lists) or by name (for named lists) by using either an `Identifier` object or an `Identifier_Text` value.
+
+#### Arguments
+* **In_List**. List object whose current linear list contains the item whose kind is to be returned.
+* **At_Position**. (First overloaded form) Position_Count value that specifies the position of the item.
+* **Item_Name**. (Second overloaded form) Identifier object with the name of the item.
+* **Item_Name**. (Third overloaded form) Identifier_Text value with the name of the item.
+
+#### Returned value
+Item_Kind enumeration value that identifies the kind of the item.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if `In_List` current list is Empty.
+* **CryptAda_Index_Error** if `At_Position` is not a valid position in `In_List`.
+* **CryptAda_Syntax_Error** if the Identifier_Text (third overloaded form) does not conform the syntax for identifiers.
+* **CryptAda_Identifier_Error** if the identifier (second overloaded form) is a null identifier.
+* **CryptAda_Named_List_Error** (second or third overloaded forms) if `In_List` current list is an unnamed list.
+* **CryptAda_Item_Not_Found_Error** (second or third overloaded forms) if `In_List` current list does not contain an item with `Item_Name`.
