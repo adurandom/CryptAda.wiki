@@ -31,6 +31,10 @@
   * [Splice](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#splice)
   * [Concatenate](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#concatenate)
   * [Extract_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#extract_list)
+  * [Number_Of_Items](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#number_of_items)
+  * [Position_Of_Current_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#position_of_current_list)
+  * [Current_List_Is_Outermost](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#current_list_is_outermost)
+  * [Make_Containing_List_Current](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#make_containing_list_current)
 
 ## Overview
 ### Lists
@@ -467,3 +471,93 @@ This procedure extracts a sequence of items from the current list of `From_List`
 
 #### Exceptions
 * **CryptAda_Index_Error** if `Start_Position` or `End_Position` are greater than the number of items in `From_List` or if `Start_Position` is greater than `End_Position`.
+
+### Number_Of_Items
+#### Specification
+```ada
+   function    Number_Of_Items(
+                  In_List        : in     List'Class)
+      return   List_Size;
+```
+#### Purpose
+Returns the number of items in the current linear list of `In_List`.
+
+#### Arguments
+* **In_List**. List object to query for the number of items in its current list.
+
+#### Returned value
+`List_Size` value with the number of items in the current list of `In_List`.
+
+#### Exceptions
+None.
+
+### Position_Of_Current_List
+#### Specification
+```ada
+   function    Position_Of_Current_List(
+                  In_List        : in     List'Class)
+      return   Position_Count;
+```
+#### Purpose
+Returns the position that current list of `In_List` occupies in its parent list.
+
+#### Arguments
+* **In_List**. List object to query for the position of its current list.
+
+#### Returned value
+`Position_Count` value with the position of the the current list of `In_List` within its parent list.
+
+#### Exceptions
+* **CryptAda_Index_Error** if `In_List` current list is the outermost list.
+
+### Current_List_Is_Outermost
+#### Specification
+```ada
+   function    Current_List_Is_Outermost(
+                  Of_List        : in     List'Class)
+      return   Boolean;
+```
+#### Purpose
+Checks whether or not the current list of `Of_List` is the outermost list.
+
+#### Arguments
+* **Of_List**. List object to query.
+
+#### Returned value
+`Boolean` value that indicates whether or not the current list `Of_List` is the outermost list.
+
+#### Exceptions
+None.
+
+### Make_Containing_List_Current
+#### Specification
+```ada
+   procedure   Make_Containing_List_Current(
+                  In_List        : in out List'Class);
+```
+#### Purpose
+This procedure causes the innermost list containing the current linear list of `In_List` to become the (new) current linear list.
+
+#### Arguments
+* **In_List**. List object to change its current linear list.
+
+#### Exceptions
+* **CryptAda_Index_Error** if current linear list in `In_List` is the outermost list.
+
+
+   --[Make_Containing_List_Current]---------------------------------------------
+   -- This procedure makes the current list In_List to the containing list of
+   -- current list.
+   -----------------------------------------------------------------------------
+   -- Arguments:
+   -- In_List              List object target of the operation.
+   -----------------------------------------------------------------------------
+   -- Returned value:
+   -- N/A.
+   -----------------------------------------------------------------------------
+   -- Exceptions:
+   -- CryptAda_Index_Error if the current list In_List is the outermost list.
+   -----------------------------------------------------------------------------
+
+   procedure   Make_Containing_List_Current(
+                  In_List        : in out List'Class);
