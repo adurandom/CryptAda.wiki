@@ -33,15 +33,8 @@ They also include operations which change the designation of the current linear 
 These two kinds of operations (linear list manipulations and current linear list designations) are independent in the following sense: linear list manipulations do not change the designation of the current linear list of a List value and current linear list designations applied to a List value do not change the nested list structure being represented.
 
 ### Text representation of lists
-For convenience, a STRING-valued external representation (restricted to strings with the
-syntax given in Table XXXVII) is defined for linear lists.
-31
-32
-33
-34
-35
-36
-37
-38
-40
-748
+For convenience, a String representation (restricted to strings with the syntax given below) is defined for linear lists.
+
+```
+list ::=              empty_list | unnamed_list | named_list
+```
