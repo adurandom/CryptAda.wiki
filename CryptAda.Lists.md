@@ -152,7 +152,7 @@ Identifiers must conform the syntax for Ada identifiers:
 
 Since Identifier is a limited private type, there is no implicitly defined equality test. Identifier equality is case unsensitive.
 
-### Identifier
+### Identifier_Text
 ```ada
    subtype Identifier_Text is String;
 ```
