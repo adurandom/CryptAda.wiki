@@ -12,3 +12,4 @@
 * [CryptAda.Exceptions](https://github.com/adurandom/CryptAda/wiki/CryptAda.Exceptions)
 * [CryptAda.Names](https://github.com/adurandom/CryptAda/wiki/CryptAda.Names)
 * [CryptAda.Pragmatics](https://github.com/adurandom/CryptAda/wiki/CryptAda.Pragmatics)
+* [CryptAda.Lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists)
