@@ -125,38 +125,36 @@ Enumeration that identifies the list kind:
 * Unnamed. List where items are not named and access to the items is by position.
 * Named. List containing named items, access to those items is either by position or by name.
 
-
-   --[Item_Kind]----------------------------------------------------------------
-   -- Type that identifies the different kind of items a list can hold.
-   -----------------------------------------------------------------------------
-
-   type Item_Kind is
-      (
+### Item_Kind
+```ada
+   type Item_Kind is (
          List_Item_Kind,
          String_Item_Kind,
          Float_Item_Kind,
          Integer_Item_Kind,
          Identifier_Item_Kind
       );
+```
+Enumeration that identifies the different kinds of items a List can hold.
 
-   --[Identifier]---------------------------------------------------------------
-   -- Identifier describes the values used to designate list identifiers. List
-   -- identifiers name the values in named lists and could be also values
-   -- by themselves (Identifier_Item_Kind).
-   --
-   -- Values of this type are used in different list subprograms to access
-   -- elements in named lists or as values of enumerated types as elements of
-   -- the lists.
-   --
-   -- Identifiers must conform the syntax for Ada identifiers and must not be
-   -- Ada reserved words.
-   -----------------------------------------------------------------------------
-
+### Identifier
+```ada
    type Identifier is tagged limited private;
+```
+Identifier describes the values used to designate list identifiers. Listidentifiers name the values in named lists and could be also values by themselves (Identifier_Item_Kind).
 
-   --[Identifier_Text]----------------------------------------------------------
-   -- Type for handling text (external) representation of identifiers. List
-   -- identifiers must conform the Ada Syntax for Indentifiers.
-   -----------------------------------------------------------------------------
+Values of this type are used in different list subprograms to access elements in named lists or as values of enumerated types as elements of the lists.
 
+Identifiers must conform the syntax for Ada identifiers:
+* First character must be a letter.
+* Next characters could be a sequence of letters, digits or underscore character provided that no two or more underscores in a row are allowed and the underscore must not be the last character of the identifier.
+* Identifiers must not be Ada reserved words.
+
+Since Identifier is a limited private type, there is no implicitly defined equality test. Identifier equality is case unsensitive.
+
+### Identifier
+```ada
    subtype Identifier_Text is String;
+```
+
+This type is used in external representation of identifiers.
