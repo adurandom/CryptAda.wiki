@@ -35,6 +35,9 @@
   * [Position_Of_Current_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#position_of_current_list)
   * [Current_List_Is_Outermost](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#current_list_is_outermost)
   * [Make_Containing_List_Current](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#make_containing_list_current)
+  * [Get_Item_Name](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#get_item_name)
+  * [Get_Item_Position](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#get_item_position)
+  * [Contains_Item](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#contains_item)
 
 ## Overview
 ### Lists
@@ -544,20 +547,122 @@ This procedure causes the innermost list containing the current linear list of `
 #### Exceptions
 * **CryptAda_Index_Error** if current linear list in `In_List` is the outermost list.
 
+### Make_List_Item_Current
+#### Specification
+```ada
+   procedure   Make_List_Item_Current(
+                  In_List        : in out List'Class;
+                  At_Position    : in     Position_Count);
 
-   --[Make_Containing_List_Current]---------------------------------------------
-   -- This procedure makes the current list In_List to the containing list of
-   -- current list.
-   -----------------------------------------------------------------------------
-   -- Arguments:
-   -- In_List              List object target of the operation.
-   -----------------------------------------------------------------------------
-   -- Returned value:
-   -- N/A.
-   -----------------------------------------------------------------------------
-   -- Exceptions:
-   -- CryptAda_Index_Error if the current list In_List is the outermost list.
-   -----------------------------------------------------------------------------
+   procedure   Make_List_Item_Current(
+                  In_List        : in out List'Class;
+                  Item_Name      : in     Identifier'Class);
 
-   procedure   Make_Containing_List_Current(
-                  In_List        : in out List'Class);
+   procedure   Make_List_Item_Current(
+                  In_List        : in out List'Class;
+                  Item_Name      : in     Identifier_Text);
+```
+#### Purpose
+This procedure causes the list value of an item in the current linear list of LIST to become the (new) current linear list.
+
+Three overloaded procedures are provided that allow to identify the list item to make current by position (for both named and unnamed lists) or by name (for named lists) by using either an `Identifier` object or an `Identifier_Text` value.
+
+#### Arguments
+* **In_List**. List object.
+* **At_Position**. (First overloaded form) Position_Count value that specifies the position of the list item that will become the new current list.
+* **Item_Name**. (Second overloaded form) Identifier object with the name of the list item that will become the new current list.
+* **Item_Name**. (Third overloaded form) Identifier_Text value with the name of the list item that will become the new current list.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if `In_List` current list is Empty.
+* **CryptAda_Index_Error** if `At_Position` is not a valid position in `In_List` current list.
+* **CryptAda_Syntax_Error** if the Identifier_Text (third overloaded form) does not conform the syntax for identifiers.
+* **CryptAda_Identifier_Error** if the identifier (second overloaded form) is a null identifier.
+* **CryptAda_Named_List_Error** (second or third overloaded forms) if `In_List` current list is an unnamed list.
+* **CryptAda_Item_Kind_Error** if the designated item is not a list item.
+* **CryptAda_Item_Not_Found_Error** (second or third overloaded forms) if `In_List` current list does not contain an item with `Item_Name` name.
+
+### Get_Item_Name
+#### Specification
+```ada
+   procedure   Get_Item_Name(
+                  In_List        : in     List'Class;
+                  At_Position    : in     Position_Count;
+                  Name           : in out Identifier'Class);
+```
+#### Purpose
+Gets the name of a list item given its position.
+
+#### Arguments
+* **In_List**. List object to query.
+* **At_Position**. Position of the item whose name is to be obtained.
+* **Name**. Identifier with the item name returned by the procedure.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if `In_List` current list is Unnamed.
+* **CryptAda_Index_Error** if `At_Position` is not a valid position in `In_List` current list.
+
+### Get_Item_Position
+#### Specification
+```ada
+   function    Get_Item_Position(
+                  In_List        : in     List'Class;
+                  With_Name      : in     Identifier'Class)
+      return   Position_Count;
+
+   function    Get_Item_Position(
+                  In_List        : in     List'Class;
+                  With_Name      : in     Identifier_Text)
+      return   Position_Count;
+```
+#### Purpose
+Gets the position of a item within the current list of a list given its name.
+
+Two overloaded forms are provided that allow to provide the item name either as an Identifier object or as an Identifier_Text value.
+
+#### Arguments
+* **In_List**. List object to query.
+* **With_Name**. (First overloaded form) Identifier with the name of the item to obtain the position.
+* **With_Name**. (Second overloaded form) Identifier_Text with the name of the item to obtain the position.
+
+### Returned value
+Returns a `Position_Count` value with the position that the item occupies `In_List` current list.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if `In_List` current list is Empty.
+* **CryptAda_Syntax_Error** (Second overloaded form) if `With_Name` is not a syntactically valid identifier.
+* **CryptAda_Identifier_Error** (First overloaded form) if `With_Name` is a null identifier.
+* **CryptAda_Named_List_Error** if `In_List` current list is Unnamed.
+* **CryptAda_Item_Not_Found_Error** if `In_List` current list does not contain an item with `With_Name` name.
+
+### Contains_Item
+#### Specification
+```ada
+   function    Contains_Item(
+                  The_List       : in     List'Class;
+                  With_Name      : in     Identifier'Class)
+      return   Boolean;
+
+   function    Contains_Item(
+                  The_List       : in     List'Class;
+                  With_Name      : in     Identifier_Text)
+      return   Boolean;
+```
+#### Purpose
+Checks if the current list of a list object contains an item given its name.
+
+Two overloaded forms are provided that allow to provide the item name either as an Identifier object or as an Identifier_Text value.
+
+#### Arguments
+* **The_List**. List object to query.
+* **With_Name**. (First overloaded form) Identifier with the name of the item to check for existence.
+* **With_Name**. (Second overloaded form) Identifier_Text with the name of the item to check for existence.
+
+### Returned value
+Returns a `Boolean` value that indicates whether or not The_List current list contains an item with `With_Name` name.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if `The_List` current list is Empty.
+* **CryptAda_Syntax_Error** (Second overloaded form) if `With_Name` is not a syntactically valid identifier.
+* **CryptAda_Identifier_Error** (First overloaded form) if `With_Name` is a null identifier.
+* **CryptAda_Named_List_Error** if `The_List` current list is Unnamed.
