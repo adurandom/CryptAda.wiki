@@ -71,3 +71,101 @@ The package declares the next public constants that set the maximum number of it
    List_Length                   : constant Positive := 4096;
    Identifier_Max_Length         : constant Positive := 256;
 ```
+
+## Types
+### List
+This is the type that represent the lists. Is a limited private type so no equality tests are implicitly provided. The package contains subprograms to test List equality which is defined according the following rule:
+
+Two linear lists are equal if and only if:
+1. both lists are of the same kind (i.e., named, unnamed or empty), and
+1. both lists contain the same number of list items, and
+1. in the case of named lists, for each position in the list, the names of the list items at this position are equal under identifier-equality, and
+1. for each position in the list, the values of the list items at this position are of the same kind and are equal according to the appropriate form of equality (as described above), i.e.:
+   * for identifier items, identifier equality of the identifier text forms and, in the case of two enumerated identifier items, equality of enumeration positions as well;
+   * for string items, string equality;
+   * for integer items, integer equality;
+   * for floating point items, floating point equality;
+   * for list items (whose values are in turn lists), list equality as defined in this rule.
+
+Equality of lists involving floating point items should be applied with considerable caution and awareness of all the issues documented in [1815A], Section 4.5.7, regarding the accuracy of relational operations with real operands.
+
+```ada
+   type List is tagged limited private;
+```
+List_Text
+
+   --[List_Text]----------------------------------------------------------------
+   -- Type for list text representations.
+   -----------------------------------------------------------------------------
+
+   subtype List_Text is String;
+
+   --[List_Size]----------------------------------------------------------------
+   -- Type for size (number of items) in a list
+   -----------------------------------------------------------------------------
+
+   type List_Size is new Natural range 0 .. List_Length;
+
+   --[Position_Count]-----------------------------------------------------------
+   -- Type for positions of items in Lists.
+   -----------------------------------------------------------------------------
+
+   subtype Position_Count is List_Size range 1 .. List_Size'Last;
+
+   --[Insert_Count]-------------------------------------------------------------
+   -- Type for insertion points of items in lists.
+   -----------------------------------------------------------------------------
+
+   subtype Insert_Count is List_Size range 0 .. List_Size'Last - 1;
+
+   --[List_Kind]----------------------------------------------------------------
+   -- Type that identifies the list kind.
+   --
+   -- Empty          Empty lists are lists without any items.
+   -- Unnamed        Unnamed lists are lists in which elements are accessed by
+   --                position.
+   -- Named          Named lists are lists in which any element is identified
+   --                by a identifier.
+   -----------------------------------------------------------------------------
+
+   type List_Kind is
+      (
+         Empty,
+         Unnamed,
+         Named
+      );
+
+   --[Item_Kind]----------------------------------------------------------------
+   -- Type that identifies the different kind of items a list can hold.
+   -----------------------------------------------------------------------------
+
+   type Item_Kind is
+      (
+         List_Item_Kind,
+         String_Item_Kind,
+         Float_Item_Kind,
+         Integer_Item_Kind,
+         Identifier_Item_Kind
+      );
+
+   --[Identifier]---------------------------------------------------------------
+   -- Identifier describes the values used to designate list identifiers. List
+   -- identifiers name the values in named lists and could be also values
+   -- by themselves (Identifier_Item_Kind).
+   --
+   -- Values of this type are used in different list subprograms to access
+   -- elements in named lists or as values of enumerated types as elements of
+   -- the lists.
+   --
+   -- Identifiers must conform the syntax for Ada identifiers and must not be
+   -- Ada reserved words.
+   -----------------------------------------------------------------------------
+
+   type Identifier is tagged limited private;
+
+   --[Identifier_Text]----------------------------------------------------------
+   -- Type for handling text (external) representation of identifiers. List
+   -- identifiers must conform the Ada Syntax for Indentifiers.
+   -----------------------------------------------------------------------------
+
+   subtype Identifier_Text is String;
