@@ -388,3 +388,26 @@ Inserts all the items from the current list of a list object at a specific posit
 * **CryptAda_Index_Error** if `At_Position` is not a valid insertion position in `In_List`.
 * **CryptAda_Named_List_Error** if current list of `In_List` and `The_List` are both named and contain an item with the same name.
 * **CryptAda_Overflow_Error** if, after the insertion, `In_List` becomes larger than the maximum size allowed for lists.
+
+### Concatenate
+#### Specification
+```ada
+   procedure   Concatenate(
+                  Front          : in     List'Class;
+                  Back           : in     List'Class;
+                  Result         : in out List'Class);
+```
+#### Purpose
+This procedure concatenates the current list of `Back` at the end of the current list of `Front` returning the resulting list in `Result` whose current and outermost list will become the result of concatenation. `Front` and `Back` are not changed by the operation and any subsequent change in any of the lists will affect the others.
+
+`Front` and `Back` current lists must be of the same kind or one of them must be empty.
+
+#### Arguments
+* **Front**. List object in whose current linear list will be the front part of the concatenated list.
+* **Back**. List object in whose current linear list will be the back part of the concatenated list.
+* **Result**. List object which will contain the concatenation result.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if current lists of `Front` and `Back` are not of the same kind and neither of them is empty.
+* **CryptAda_Named_List_Error** if current lists of `Front` and `Back` are both named and contain an item with the same name.
+* **CryptAda_Overflow_Error** if the concatenation result will exceed the maximum number of items allowed for a List object.
