@@ -366,3 +366,25 @@ Item_Kind enumeration value that identifies the kind of the item.
 * **CryptAda_Identifier_Error** if the identifier (second overloaded form) is a null identifier.
 * **CryptAda_Named_List_Error** (second or third overloaded forms) if `In_List` current list is an unnamed list.
 * **CryptAda_Item_Not_Found_Error** (second or third overloaded forms) if `In_List` current list does not contain an item with `Item_Name`.
+
+### Splice
+#### Specification
+```ada
+   procedure   Splice(
+                  In_List        : in out List'Class;
+                  At_Position    : in     Insert_Count;
+                  The_List       : in     List'Class);
+```
+#### Purpose
+Inserts all the items from the current list of a list object at a specific position in the current list of another list object. Inserted items will preserve the order and after the insertion, modifications on either list do not affect the other.
+
+#### Arguments
+* **In_List**. List object in whose current linear list the items will be inserted.
+* **At_Position**. Insert_Count value that specifies the position where the insertion will take place (0 means before the first item).
+* **The_List**. List whose current linear list items will be inserted In_List.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if current lists `In_List` and `The_List` are not of the same kind and neither of them is empty.
+* **CryptAda_Index_Error** if `At_Position` is not a valid insertion position in `In_List`.
+* **CryptAda_Named_List_Error** if current list of `In_List` and `The_List` are both named and contain an item with the same name.
+* **CryptAda_Overflow_Error** if, after the insertion, `In_List` becomes larger than the maximum size allowed for lists.
