@@ -1,6 +1,7 @@
 ## Contents
-* [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#overview)
-* [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#subprograms)
+* [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#overview)
+* [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#generic-parameters)
+* [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#subprograms)
   * [Copy_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#copy_identifier)
   * [Text_2_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_2_identifier)
   * [Identifier_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#identifier_2_text)
@@ -16,22 +17,9 @@
   * [Enumeration_Pos](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#enumeration_pos)
 
 ## Overview
-This package provides functionality for handling Identifiers either as items in lists or as item name in both, text form and as Identifier objects. Manipulation of Identifiers in the enumeration form is provided by the generic package CryptAda.Lists.Enumeration_Item.
+This is a generic package for manipulating identifier values and identifier items in lists in the form of Ada enumeration values. This package must be instantiated for the enumeration type (indicated by `Enumeration` in the specification). 
 
-Identifiers are character sequence that meet the syntax rules for Ada identifiers:
-
-* First character must be a letter (Ada.Characters.Handling.Is_Letter shall return True for that character).
-* Next characters must be either alphanumeric characters or the underscore '_' character.
-* No two or more consecutive underscore characters are allowed and the underscore could not be the last character of the identifier.
-* Ada reserved words are not allowed as identifiers.
-
-Identifier comparison is case unsensitive, when converting from identifier text to Identifier, any whitespace (' ' | HT .. CR) before first identifier character or after the last identifier character is removed.
-
-Case, when returning back the text from an Identifier object is preserved.
-
-Maximum length for identifier is defined by the constant Identifier_Max_Length defined in CryptAda.Lists.
-
-A null identifier represents an undefined identifier and is the value that an Identifier object acquires when its definition is elaborated.
+Enumeration items could be manipulated either by operations in the instantiated package or by the operations in CryptAda.Lists.Identifier_Item. The operations in the instantiated package will check the enumeration identifiers by using the Pos attribute and that the Image attribute for such a Pos matches the identifier value of the item.
 
 ## Subprograms
 ### Copy_Identifier
