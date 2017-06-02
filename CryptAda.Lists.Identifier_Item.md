@@ -9,6 +9,8 @@
   * [Is_Equal](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_equal)
   * [Text_Length](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_length)
   * [Get_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#get_value)
+  * [Replace_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#replace_value)
+  * [Insert_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#insert_value)
 
 ## Overview
 This package provides functionality for handling Identifiers either as items in lists or as item name in both, text form and as Identifier objects. Manipulation of Identifiers in the enumeration form is provided by the generic package CryptAda.Lists.Enumeration_Item.
@@ -243,3 +245,88 @@ Three overloaded forms are provided:
 * **CryptAda_Named_List_Error** (second and third forms) if `From_List` current list is an unnamed list.
 * **CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `From_List`.
 * **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind`.
+
+### Replace_Value
+#### Specification
+```ada
+   procedure   Replace_Value(
+                  In_List        : in out List;
+                  At_Position    : in     Position_Count;
+                  Value          : in     Identifier);
+
+   procedure   Replace_Value(
+                  In_List        : in out List;
+                  Item_Name      : in     Identifier;
+                  Value          : in     Identifier);
+
+   procedure   Replace_Value(
+                  In_List        : in out List;
+                  Item_Name      : in     Identifier_Text;
+                  Value          : in     Identifier);
+```
+#### Purpose
+Replaces the value of a specific Identifier item from the current list of a List object with a replacement identifier provided.
+
+Three overloaded forms are provided:
+
+* Replaces the identifier item value provided its position (unnamed and named lists).
+* Replaces the identifier item value provided its item name as an Identifier (named lists).
+* Replaces the identifier item value provided its item name as an Identifier_Text (named lists).
+
+#### Arguments
+* **In_List**. List object from whose current list contains the identifier item whose value is to be replaced.
+* **At_Position**. First overloaded form, position of the identifier item in In_List current list.
+* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the identifier item.
+* **Value**. New value for the identifier item.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if `In_List` current list is Empty.
+* **CryptAda_Index_Error** if `At_Position` is not a valid position in `In_List` current list.
+* **CryptAda_Identifier_Error** if the `Item_Name` in the second form is a null identifier or if `Value` is a null identifier.
+* **CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
+* **CryptAda_Named_List_Error** (second and third forms) if `In_List` current list is an unnamed list.
+* **CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `In_List`.
+* **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind`.
+
+### Insert_Value
+#### Specification
+```ada
+   procedure   Insert_Value(
+                  In_List        : in out List;
+                  At_Position    : in     Insert_Count;
+                  Value          : in     Identifier);
+
+   procedure   Insert_Value(
+                  In_List        : in out List;
+                  At_Position    : in     Insert_Count;
+                  Item_Name      : in     Identifier;
+                  Value          : in     Identifier);
+
+   procedure   Insert_Value(
+                  In_List        : in out List;
+                  At_Position    : in     Insert_Count;
+                  Item_Name      : in     Identifier_Text;
+                  Value          : in     Identifier);
+```
+#### Purpose
+Inserts an Identifier value at a specific position into the current list of a List object.
+
+Three overloaded forms are provided:
+
+* Inserts an unnamed identifier value.
+* Inserts a named identifier value given its name as Identifier.
+* Inserts a named identifier value given its name as Identifier_Text.
+
+#### Arguments
+* **In_List**. List object in whose current list the identifier item is to be inserted.
+* **At_Position**. Insert count value that specifies the position where insertion will take place (0 meaning at the beginning and any positive value means after the item which ocuppies `At_Position` position).
+* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the identifier item to insert.
+* **Value**. Value of the identifier item to insert.
+
+#### Exceptions
+* **CryptAda_List_Kind_Error** if `In_List` is named and the first form is used or if `In_List` is unnamed and second and third forms are attempted.
+* **CryptAda_Index_Error** if `At_Position` is not a valid insertion position in `In_List` current list.
+* **CryptAda_Identifier_Error** if the `Item_Name` in the second form is a null identifier or if `Value` is a null identifier.
+* **CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
+* **CryptAda_Overflow_Error** if the insertion operation will cause that `In_List` current list will exceed the maximum number of items for a List object..
+
