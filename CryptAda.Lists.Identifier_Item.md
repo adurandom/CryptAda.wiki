@@ -8,6 +8,7 @@
   * [Make_Null](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#make_null)
   * [Is_Equal](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_equal)
   * [Text_Length](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_length)
+  * [Get_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#get_value)
 
 ## Overview
 This package provides functionality for handling Identifiers either as items in lists or as item name in both, text form and as Identifier objects. Manipulation of Identifiers in the enumeration form is provided by the generic package CryptAda.Lists.Enumeration_Item.
@@ -200,3 +201,45 @@ Natural value with Of_Id text length.
 
 #### Exceptions
 None.
+
+### Get_Value
+#### Specification
+```ada
+   procedure   Get_Value(
+                  From_List      : in     List;
+                  At_Position    : in     Position_Count;
+                  Value          : in out Identifier);
+
+   procedure   Get_Value(
+                  From_List      : in     List;
+                  Item_Name      : in     Identifier;
+                  Value          : in out Identifier);
+
+   procedure   Get_Value(
+                  From_List      : in     List;
+                  Item_Name      : in     Identifier_Text;
+                  Value          : in out Identifier);
+```
+#### Purpose
+Returns the value of a specific Identifier item from the current list of a List object.
+
+Three overloaded forms are provided:
+
+* Returns the identifier item value provided its position (unnamed and named lists).
+* Returns the identifier item value provided its item name as an Identifier (named lists).
+* Returns the identifier item value provided its item name as an Identifier_Text (named lists).
+
+#### Arguments
+* **From_List**. List object from whose current list the identifier item value is to be retrieved.
+* **At_Position**. First overloaded form, position of the identifier item in From_List current list.
+* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the identifier item.
+* **Value**. Value of the identifier item.
+
+#### Exceptions
+**CryptAda_List_Kind_Error** if `From_List` current list is Empty.
+**CryptAda_Index_Error** if `At_Position` is not a valid position in `From_List` current list.
+**CryptAda_Identifier_Error** (second form) if the `Item_Name` is a null identifier.
+**CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
+**CryptAda_Named_List_Error** (second and third forms) if `From_List` current list is an unnamed list.
+**CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `From_List`.
+**CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind`.
