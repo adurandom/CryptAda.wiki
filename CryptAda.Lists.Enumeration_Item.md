@@ -35,6 +35,7 @@ Enumeration. Enumerated type.
 
 #### Example
 ```ada
+with Ada.Text_IO;
 with CryptAda.Lists;
 with CryptAda.Lists.Enumeration_Item;
 
@@ -50,6 +51,13 @@ begin
    -- Inserting a boolean value in a list.
 
    B := Boolean_Item.Insert_Value(L, 0, "My_Boolean", B);
+
+   -- Print the list text.
+
+   Ada.Text_IO.Put_Line("List: " & CryptAda.Lists.List_2_Text(L));
+
+   -- Shall print something like 'List: (My_Boolean=>FALSE)'
+
    ...
 
 end;
