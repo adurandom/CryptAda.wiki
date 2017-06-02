@@ -13,7 +13,7 @@
   * [Insert_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#insert_value)
   * [Position_By_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#position_by_value)
   * [Is_Enumerated](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_enumerated)
-  * [Enumeration_Pos](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#position_by_value)
+  * [Enumeration_Pos](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#enumeration_pos)
 
 ## Overview
 This package provides functionality for handling Identifiers either as items in lists or as item name in both, text form and as Identifier objects. Manipulation of Identifiers in the enumeration form is provided by the generic package CryptAda.Lists.Enumeration_Item.
