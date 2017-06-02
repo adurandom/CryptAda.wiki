@@ -3,6 +3,7 @@
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#subprograms)
   * [Copy_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#copy_identifier)
   * [Text_2_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_2_identifier)
+  * [Identifier_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#Identifier_2_Text)
 
 ## Overview
 This package provides functionality for handling Identifiers either as items in lists or as item name in both, text form and as Identifier objects. Manipulation of Identifiers in the enumeration form is provided by the generic package CryptAda.Lists.Enumeration_Item.
@@ -74,6 +75,24 @@ Converts an identifier text to its identifier representation.
 Returns the text representation of an identifier value.
 
 Two overloaded forms are provided: a procedure form and a function form.
+
+The case of the identifier characters in the identifier text returned by these subprograms is preserved so:
+
+```ada
+declare
+   Id_Text_1     : constant Identifier_Text := "Hello";
+   Id            : Identifier;
+begin
+   Text_2_Identifier(Id_Text_1, Id);
+
+   declare
+      Id_Text_2 : constant Identifier_Text := Identifier_2_Text(Id);
+      B         : Boolean := (Id_Text_1 = Id_Text_2);
+   begin
+      -- B is always True.
+   end;
+end;
+```
 
 #### Arguments
 * **From**. Identifier from which the text form is to be returned.
