@@ -1,16 +1,5 @@
 ## Contents
 * [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#overview)
-* [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#constants)
-* [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#types)
-  * [List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list)
-  * [List_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_text)
-  * [List_Size](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_size)
-  * [Position_Count](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#position_count)
-  * [Insert_Count](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#insert_count)
-  * [List_Kind](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_kind)
-  * [Item_Kind](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#item_kind)
-  * [Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#identifier)
-  * [Identifier_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#identifier_text)  
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#subprograms)
   * [Copy_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#copy_list)
   * [Make_Empty](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#make_empty)
@@ -37,7 +26,7 @@ This package provides functionality for handling Identifiers either as items in 
 
 Identifiers are character sequence that meet the syntax rules for Ada identifiers:
 
-* First character must be a letter (Ada.Characters.Handling.Is_Letter) returns True.
+* First character must be a letter (Ada.Characters.Handling.Is_Letter shall return True for that character).
 * Next characters must be either alphanumeric characters or the underscore '_' character.
 * No two or more consecutive underscore characters are allowed and the underscore could not be the last character of the identifier.
 * Ada reserved words are not allowed as identifiers.
@@ -49,101 +38,6 @@ Case, when returning back the text from an Identifier object is preserved.
 Maximum length for identifier is defined by the constant Identifier_Max_Length defined in CryptAda.Lists.
 
 A null identifier represents an undefined identifier and is the value that an Identifier object acquires when its definition is elaborated.
-
-## Constants
-The package declares the next public constants that set the maximum number of items a linear list could contain and the maximum allowed identifier length. These values are arbitrary and could be changed if need arose:
-
-```ada
-   List_Length                   : constant Positive := 4096;
-   Identifier_Max_Length         : constant Positive := 256;
-```
-
-## Types
-### List
-```ada
-   type List is tagged limited private;
-```
-This is the type that represent the lists. Is a limited private type so no equality tests are implicitly provided. The package contains subprograms to test List equality which is defined according the following rule:
-
-Two linear lists are equal if and only if:
-1. both lists are of the same kind (i.e., named, unnamed or empty), and
-1. both lists contain the same number of list items, and
-1. in the case of named lists, for each position in the list, the names of the list items at this position are equal under identifier-equality, and
-1. for each position in the list, the values of the list items at this position are of the same kind and are equal according to the appropriate form of equality (as described above), i.e.:
-   * for identifier items, identifier equality of the identifier text forms and, in the case of two enumerated identifier items, equality of enumeration positions as well;
-   * for string items, string equality;
-   * for integer items, integer equality;
-   * for floating point items, floating point equality;
-   * for list items (whose values are in turn lists), list equality as defined in this rule.
-
-Equality of lists involving floating point items should be applied with considerable caution and awareness of all the issues documented in [1815A], Section 4.5.7, regarding the accuracy of relational operations with real operands.
-
-### List_Text
-```ada
-   subtype List_Text is String;
-```
-Type for text representation of List objects.
-
-### List_Size
-```ada
-   type List_Size is new Natural range 0 .. List_Length;
-```
-Type for list size (number of items).
-
-### Position_Count
-```ada
-   subtype Position_Count is List_Size range 1 .. List_Size'Last;
-```
-This type is used for accessing list items by position.
-
-### Insert_Count
-```ada
-   subtype Insert_Count is List_Size range 0 .. List_Size'Last - 1;
-```
-Insert_Count is used to set the insertion position of an item in Insert operations.
-
-### List_Kind
-```ada
-   type List_Kind is (Empty, Unnamed, Named);
-```
-Enumeration that identifies the list kind:
-* Empty. List that does not contain any item.
-* Unnamed. List where items are not named and access to the items is by position.
-* Named. List containing named items, access to those items is either by position or by name.
-
-### Item_Kind
-```ada
-   type Item_Kind is (
-         List_Item_Kind,
-         String_Item_Kind,
-         Float_Item_Kind,
-         Integer_Item_Kind,
-         Identifier_Item_Kind
-      );
-```
-Enumeration that identifies the different kinds of items a List can hold.
-
-### Identifier
-```ada
-   type Identifier is tagged limited private;
-```
-Identifier describes the values used to designate list identifiers. Listidentifiers name the values in named lists and could be also values by themselves (Identifier_Item_Kind).
-
-Values of this type are used in different list subprograms to access elements in named lists or as values of enumerated types as elements of the lists.
-
-Identifiers must conform the syntax for Ada identifiers:
-* First character must be a letter.
-* Next characters could be a sequence of letters, digits or underscore character provided that no two or more underscores in a row are allowed and the underscore must not be the last character of the identifier.
-* Identifiers must not be Ada reserved words.
-
-Since Identifier is a limited private type, there is no implicitly defined equality test. Identifier equality is case unsensitive.
-
-### Identifier_Text
-```ada
-   subtype Identifier_Text is String;
-```
-
-This type is used in external representation of identifiers.
 
 ## Subprograms
 ### Copy_List
