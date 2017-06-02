@@ -126,41 +126,41 @@ Enumeration value retrieved from the list.
    procedure   Replace_Value(
                   In_List        : in out List;
                   At_Position    : in     Position_Count;
-                  Value          : in     Identifier);
+                  Value          : in     Enumeration);
 
    procedure   Replace_Value(
                   In_List        : in out List;
                   Item_Name      : in     Identifier;
-                  Value          : in     Identifier);
+                  Value          : in     Enumeration);
 
    procedure   Replace_Value(
                   In_List        : in out List;
                   Item_Name      : in     Identifier_Text;
-                  Value          : in     Identifier);
+                  Value          : in     Enumeration);
 ```
 #### Purpose
-Replaces the value of a specific Identifier item from the current list of a List object with a replacement identifier provided.
+Replaces the value of a specific enumeration item from the current list of a List object with a replacement enumeration value provided.
 
 Three overloaded forms are provided:
 
-* Replaces the identifier item value provided its position (unnamed and named lists).
-* Replaces the identifier item value provided its item name as an Identifier (named lists).
-* Replaces the identifier item value provided its item name as an Identifier_Text (named lists).
+* Replaces the enumeration item value provided its position (unnamed and named lists).
+* Replaces the enumeration item value provided its item name as an Identifier (named lists).
+* Replaces the enumeration item value provided its item name as an Identifier_Text (named lists).
 
 #### Arguments
-* **In_List**. List object from whose current list contains the identifier item whose value is to be replaced.
-* **At_Position**. First overloaded form, position of the identifier item in In_List current list.
-* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the identifier item.
-* **Value**. New value for the identifier item.
+* **In_List**. List object from whose current list contains the enumeration item whose value is to be replaced.
+* **At_Position**. First overloaded form, position of the enumeration item in In_List current list.
+* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the enumeration item.
+* **Value**. New value for the enumeration item.
 
 #### Exceptions
 * **CryptAda_List_Kind_Error** if `In_List` current list is Empty.
 * **CryptAda_Index_Error** if `At_Position` is not a valid position in `In_List` current list.
-* **CryptAda_Identifier_Error** if the `Item_Name` in the second form is a null identifier or if `Value` is a null identifier.
+* **CryptAda_Identifier_Error** if the `Item_Name` in the second form is a null identifier.
 * **CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
 * **CryptAda_Named_List_Error** (second and third forms) if `In_List` current list is an unnamed list.
 * **CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `In_List`.
-* **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind`.
+* **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not an enumeration item.
 
 ### Insert_Value
 #### Specification
@@ -168,39 +168,39 @@ Three overloaded forms are provided:
    procedure   Insert_Value(
                   In_List        : in out List;
                   At_Position    : in     Insert_Count;
-                  Value          : in     Identifier);
+                  Value          : in     Enumeration);
 
    procedure   Insert_Value(
                   In_List        : in out List;
                   At_Position    : in     Insert_Count;
                   Item_Name      : in     Identifier;
-                  Value          : in     Identifier);
+                  Value          : in     Enumeration);
 
    procedure   Insert_Value(
                   In_List        : in out List;
                   At_Position    : in     Insert_Count;
                   Item_Name      : in     Identifier_Text;
-                  Value          : in     Identifier);
+                  Value          : in     Enumeration);
 ```
 #### Purpose
-Inserts an Identifier value at a specific position into the current list of a List object.
+Inserts an enumeration value at a specific position into the current list of a List object.
 
 Three overloaded forms are provided:
 
-* Inserts an unnamed identifier value.
-* Inserts a named identifier value given its name as Identifier.
-* Inserts a named identifier value given its name as Identifier_Text.
+* Inserts an unnamed enumeration value.
+* Inserts a named enumeration value given its name as Identifier.
+* Inserts a named enumeration value given its name as Identifier_Text.
 
 #### Arguments
-* **In_List**. List object in whose current list the identifier item is to be inserted.
+* **In_List**. List object in whose current list the enumeration item is to be inserted.
 * **At_Position**. Insert count value that specifies the position where insertion will take place (0 meaning at the beginning and any positive value means after the item which ocuppies `At_Position` position).
-* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the identifier item to insert.
-* **Value**. Value of the identifier item to insert.
+* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the enumeration item to insert.
+* **Value**. Value of the enumeration item to insert.
 
 #### Exceptions
 * **CryptAda_List_Kind_Error** if `In_List` is named and the first form is used or if `In_List` is unnamed and second and third forms are attempted.
 * **CryptAda_Index_Error** if `At_Position` is not a valid insertion position in `In_List` current list.
-* **CryptAda_Identifier_Error** if the `Item_Name` in the second form is a null identifier or if `Value` is a null identifier.
+* **CryptAda_Identifier_Error** if the `Item_Name` in the second form is a null identifier.
 * **CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
 * **CryptAda_Overflow_Error** if the insertion operation will cause that `In_List` current list will exceed the maximum number of items for a List object.
 
@@ -209,13 +209,13 @@ Three overloaded forms are provided:
 ```ada
    function    Position_By_Value(
                   In_List        : in     List;
-                  Value          : in     Identifier;
+                  Value          : in     Enumeration;
                   Start_Position : in     Position_Count := Position_Count'First;
                   End_Position   : in     Position_Count := Position_Count'Last)
       return   Position_Count;
 ```
 #### Purpose
-Returns the position that an Identifier item with a specific value occupies into the current list of a List object.
+Returns the position that an enumeration item with a specific value occupies into the current list of a List object.
 
 #### Arguments
 * **In_List**. List object to query for the item position.
@@ -226,95 +226,4 @@ Returns the position that an Identifier item with a specific value occupies into
 #### Exceptions
 * **CryptAda_List_Kind_Error** if `In_List` is empty.
 * **CryptAda_Index_Error** if `Start_Position` is greater than the number of items `In_List` or if it is greater than `End_Position`.
-* **CryptAda_Identifier_Error** if `Value` is a null identifier.
 * **CryptAda_Item_Not_Found_Error** if no item with value `Value` was found `In_List`.
-
-### Is_Enumerated
-#### Specification
-```ada
-   function    Is_Enumerated(
-                  In_List        : in     List;
-                  At_Position    : in     Position_Count)
-      return   Boolean;
-
-   function    Is_Enumerated(
-                  In_List        : in     List;
-                  Item_Name      : in     Identifier)
-      return   Boolean;
-
-   function    Is_Enumerated(
-                  In_List        : in     List;
-                  Item_Name      : in     Identifier_Text)
-      return   Boolean;
-```
-
-#### Purpose
-Determines if a specified Identifier item in the current list of a list object is an enumerated item.
-
-Three overloaded forms are provided:
-
-* Item is specified by position (named and unnamed lists).
-* Item is specified by name provided as an Identifier (named lists).
-* Item is specified by name provided as an Identifier_Text (named lists).
-
-#### Arguments
-* **In_List**. List object to query.
-* **At_Position**. (First form) position of the item to query.
-* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the identifier item to query.
-
-#### Returned value
-Boolean value that indicates if the identifier item specified is an enumerated value.
-
-#### Exceptions
-* **CryptAda_List_Kind_Error** if `In_List` is empty.
-* **CryptAda_Index_Error** if `At_Position` is not a valid position in `In_List` current list.
-* **CryptAda_Identifier_Error** (second form) if the `Item_Name` is a null identifier.
-* **CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
-* **CryptAda_Named_List_Error** (second and third forms) if `From_List` current list is an unnamed list.
-* **CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `From_List`.
-* **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind`.
-
-### Enumeration_Pos
-#### Specification
-```ada
-   function    Enumeration_Pos(
-                  In_List        : in     List;
-                  At_Position    : in     Position_Count)
-      return   Integer;
-
-   function    Enumeration_Pos(
-                  In_List        : in     List;
-                  Item_Name      : in     Identifier)
-      return   Integer;
-
-   function    Enumeration_Pos(
-                  In_List        : in     List;
-                  Item_Name      : in     Identifier_Text)
-      return   Integer;
-```
-
-#### Purpose
-Returns the value of the attribute 'Pos of an Identifier item that is an enumerated item in the current list of a list object.
-
-Three overloaded forms are provided:
-
-* Item is specified by position (named and unnamed lists).
-* Item is specified by name provided as an Identifier (named lists).
-* Item is specified by name provided as an Identifier_Text (named lists).
-
-#### Arguments
-* **In_List**. List object to query.
-* **At_Position**. (First form) position of the item to query.
-* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the identifier item to query.
-
-#### Returned value
-Integer with the value of 'Pos attribute of the enumeration value.
-
-#### Exceptions
-* **CryptAda_List_Kind_Error** if `In_List` is empty.
-* **CryptAda_Index_Error** if `At_Position` is not a valid position in `In_List` current list.
-* **CryptAda_Identifier_Error** (second form) if the `Item_Name` is a null identifier.
-* **CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
-* **CryptAda_Named_List_Error** (second and third forms) if `From_List` current list is an unnamed list.
-* **CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `From_List`.
-* **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind` or if being an Identifier is not an enumeration value.
