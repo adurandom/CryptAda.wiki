@@ -4,6 +4,10 @@
   * [Copy_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#copy_identifier)
   * [Text_2_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_2_identifier)
   * [Identifier_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#identifier_2_text)
+  * [Is_Null](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_null)
+  * [Make_Null](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#make_null)
+  * [Is_Equal](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_equal)
+  * [Text_Length](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_length)
 
 ## Overview
 This package provides functionality for handling Identifiers either as items in lists or as item name in both, text form and as Identifier objects. Manipulation of Identifiers in the enumeration form is provided by the generic package CryptAda.Lists.Enumeration_Item.
@@ -178,45 +182,21 @@ Boolean value indicating if the identifiers are equal or not.
 #### Exceptions
 None.
 
-
-
-   --[Is_Equal]-----------------------------------------------------------------
-   -- Purpose:
-   -- Equality test for Identifiers.
-   -----------------------------------------------------------------------------
-   -- Arguments:
-   -- Left                 First Identifier to test.
-   -- Right                Second Identifier to test.
-   -----------------------------------------------------------------------------
-   -- Returned value:
-   -- Boolean value that indicates the result of equality test. True if Left
-   -- and Right are equal, False otherwise.
-   -----------------------------------------------------------------------------
-   -- Exceptions:
-   -- None.
-   -----------------------------------------------------------------------------
-
-   function    Is_Equal(
-                  Left           : in     Identifier;
-                  Right          : in     Identifier)
-      return   Boolean;
-
-   --[Text_Length]--------------------------------------------------------------
-   -- Purpose:
-   -- Returns the text length of an identifier.
-   -----------------------------------------------------------------------------
-   -- Arguments:
-   -- Of_Id                Identifier to get its test length.
-   -----------------------------------------------------------------------------
-   -- Returned value:
-   -- Natural value with identifier text length (0 means Of_Id is null).
-   -----------------------------------------------------------------------------
-   -- Exceptions:
-   -- None.
-   -----------------------------------------------------------------------------
-
+### Text_Length
+#### Specification
+```ada
    function    Text_Length(
                   Of_Id          : in     Identifier)
       return   Natural;
+```
+#### Purpose
+Returns the length of the text representation of an Identifier.
 
+#### Arguments
+* **Of_Id**. Identifier for which the text length is to be obtained.
 
+#### Returned value
+Natural value with Of_Id text length.
+
+#### Exceptions
+None.
