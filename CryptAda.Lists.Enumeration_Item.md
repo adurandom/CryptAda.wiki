@@ -3,18 +3,10 @@
 * [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#generic-parameters)
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#subprograms)
   * [Enumeration_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#enumeration_2_text)
-  * [Text_2_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_2_identifier)
-  * [Identifier_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#identifier_2_text)
-  * [Is_Null](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_null)
-  * [Make_Null](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#make_null)
-  * [Is_Equal](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_equal)
-  * [Text_Length](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_length)
-  * [Get_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#get_value)
-  * [Replace_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#replace_value)
-  * [Insert_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#insert_value)
-  * [Position_By_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#position_by_value)
-  * [Is_Enumerated](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_enumerated)
-  * [Enumeration_Pos](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#enumeration_pos)
+  * [Get_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#get_value)
+  * [Replace_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#replace_value)
+  * [Insert_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#insert_value)
+  * [Position_By_Value](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#position_by_value)
 
 ## Overview
 This is a generic package for manipulating identifier values and identifier items in lists in the form of Ada enumeration values. This package must be instantiated for the enumeration type (indicated by `Enumeration` in the specification). 
@@ -84,199 +76,40 @@ Identifier_Text value with the text representation of `Enum_Val`.
 #### Exceptions
 None.
 
-
-
-
-
-
-### Text_2_Identifier
-#### Specification
-```ada
-   procedure   Text_2_Identifier(
-                  From           : in     Identifier_Text;
-                  To             : in out Identifier);
-```
-#### Purpose
-Converts an identifier text to its identifier representation.
-
-#### Arguments
-* **From**. Identifier text to convert.
-* **To**. Identifier resulting from `From` conversion.
-#### Exceptions
-* **CryptAda_Overflow_Error** if `From` identifier characters exceeds the maximum defined length for identifiers.
-* **CryptAda_Storage_Error** if an error is raised when allocating space for the identifier.
-* **CryptAda_Syntax_Error** if `From` does not meet the syntax rules for identifiers.
-
-### Identifier_2_Text
-#### Specification
-```ada
-   procedure   Identifier_2_Text(
-                  From           : in     Identifier;
-                  To             :    out Identifier_Text;
-                  Length         :    out Positive);
-
-   function    Identifier_2_Text(
-                  From           : in     Identifier)
-      return   Identifier_Text;
-```
-#### Purpose
-Returns the text representation of an identifier value.
-
-Two overloaded forms are provided: a procedure form and a function form.
-
-The case of the identifier characters in the identifier text returned by these subprograms is preserved so:
-
-```ada
-declare
-   Id_Text_1     : constant Identifier_Text := "Hello";
-   Id            : Identifier;
-begin
-   Text_2_Identifier(Id_Text_1, Id);
-
-   declare
-      Id_Text_2 : constant Identifier_Text := Identifier_2_Text(Id);
-      B         : Boolean := (Id_Text_1 = Id_Text_2);
-   begin
-      -- B is always True.
-   end;
-end;
-```
-
-#### Arguments
-* **From**. Identifier from which the text form is to be returned.
-* **To**. Procedure form, `Identifier_Text` object where the text form of `From` will be copied.
-* **Length**. Procedure form, number of characters copied to `To`.
-
-### Returned value
-Function form, `Identifier_Text` value containing the text representation of `From`.
-
-#### Exceptions
-* **CryptAda_Identifier_Error** if `From` is a null identifier.
-* **CryptAda_Overflow_Error** (procedure form) if `To` length is not enough to hold the text representation of `From`.
-
-### Is_Null
-#### Specification
-```ada
-   function    Is_Null(
-                  What           : in     Identifier)
-      return   Boolean;
-```
-#### Purpose
-Checks whether or not an Identifier is null.
-
-#### Arguments
-* **What**. Identifier to check.
-
-### Returned value
-Boolean value indicating whether the Identifier is null or not.
-
-#### Exceptions
-None.
-
-### Make_Null
-#### Specification
-```ada
-   procedure   Make_Null(
-                  What           : in out Identifier);
-```
-#### Purpose
-Makes a given identifier null.
-
-#### Arguments
-* **What**. Identifier to make null.
-
-#### Exceptions
-None.
-
-### Is_Equal
-#### Specification
-```ada
-   function    Is_Equal(
-                  Left           : in     Identifier;
-                  Right          : in     Identifier)
-      return   Boolean;
-```
-#### Purpose
-Equality test for Identifiers. Two identifiers are equal if:
-* They are both null.
-* They contain the same sequence of characters ignoring case for letters.
-
-Note:
-```ada
-declare
-   Id_T_1        : constant Identifier_Text := "Hello";
-   Id_T_2        : constant Identifier_Text := "HELLO";
-   Id_1          : Identifier;
-   Id_2          : Identifier;
-begin
-   Text_2_Identifier(Id_T_1, Id_1);
-   Text_2_Identifier(Id_T_2, Id_2);
-
-   -- (Id_T_1 = Id_T_2) is always False.
-   -- Is_Equal(Id_1, Id_2) is always True.
-end;
-```
-#### Arguments
-* **Left**. First identifier to compare.
-* **Right**. Second identifier to compare.
-
-#### Returned value
-Boolean value indicating if the identifiers are equal or not.
-
-#### Exceptions
-None.
-
-### Text_Length
-#### Specification
-```ada
-   function    Text_Length(
-                  Of_Id          : in     Identifier)
-      return   Natural;
-```
-#### Purpose
-Returns the length of the text representation of an Identifier.
-
-#### Arguments
-* **Of_Id**. Identifier for which the text length is to be obtained.
-
-#### Returned value
-Natural value with Of_Id text length.
-
-#### Exceptions
-None.
-
 ### Get_Value
 #### Specification
 ```ada
-   procedure   Get_Value(
+   function    Get_Value(
                   From_List      : in     List;
-                  At_Position    : in     Position_Count;
-                  Value          : in out Identifier);
+                  At_Position    : in     Position_Count)
+      return   Enumeration;
 
-   procedure   Get_Value(
+   function    Get_Value(
                   From_List      : in     List;
-                  Item_Name      : in     Identifier;
-                  Value          : in out Identifier);
+                  Item_Name      : in     Identifier)
+      return   Enumeration;
 
-   procedure   Get_Value(
+   function    Get_Value(
                   From_List      : in     List;
-                  Item_Name      : in     Identifier_Text;
-                  Value          : in out Identifier);
+                  Item_Name      : in     Identifier_Text)
+      return   Enumeration;
 ```
 #### Purpose
-Returns the value of a specific Identifier item from the current list of a List object.
+Returns the value of a specific Enumeration item from the current list of a List object.
 
 Three overloaded forms are provided:
 
-* Returns the identifier item value provided its position (unnamed and named lists).
-* Returns the identifier item value provided its item name as an Identifier (named lists).
-* Returns the identifier item value provided its item name as an Identifier_Text (named lists).
+* Returns the enumeration item value provided its position (unnamed and named lists).
+* Returns the enumeration item value provided its item name as an Identifier (named lists).
+* Returns the enumeration item value provided its item name as an Identifier_Text (named lists).
 
 #### Arguments
-* **From_List**. List object from whose current list the identifier item value is to be retrieved.
-* **At_Position**. First overloaded form, position of the identifier item in From_List current list.
-* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the identifier item.
-* **Value**. Value of the identifier item.
+* **From_List**. List object from whose current list the enumeration item value is to be retrieved.
+* **At_Position**. First overloaded form, position of the enumeration item in From_List current list.
+* **Item_Name**. Second and third overloaded forms, either an Identifier or an Identifier_Text with the name of the enumeration item.
+
+#### Returned value
+Enumeration value retrieved from the list.
 
 #### Exceptions
 * **CryptAda_List_Kind_Error** if `From_List` current list is Empty.
@@ -285,7 +118,7 @@ Three overloaded forms are provided:
 * **CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
 * **CryptAda_Named_List_Error** (second and third forms) if `From_List` current list is an unnamed list.
 * **CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `From_List`.
-* **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind`.
+* **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item which is not an enumeration item.
 
 ### Replace_Value
 #### Specification
