@@ -2,7 +2,7 @@
 * [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#overview)
 * [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#generic-parameters)
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#subprograms)
-  * [Copy_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#copy_identifier)
+  * [Enumeration_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item#enumeration_2_text)
   * [Text_2_Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#text_2_identifier)
   * [Identifier_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#identifier_2_text)
   * [Is_Null](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item#is_null)
@@ -63,25 +63,31 @@ begin
 end;
 ```
 
-
-
 ## Subprograms
-### Copy_Identifier
+### Enumeration_2_Text
 #### Specification
 ```ada
-   procedure   Copy_Identifier(
-                  From           : in     Identifier;
-                  To             : in out Identifier);
+   function    Enumeration_2_Text(
+                  Enum_Val       : in     Enumeration)
+      return   Identifier_Text;
 ```
+
 #### Purpose
-Returns in `To` a copy of `From`.
+Returns the text form of an enumeration value. Which is the same text as the one returned by the 'Image attribute.
 
 #### Arguments
-* **From**. Source Identifier of the copy.
-* **To**. Target Identifier of the copy.
+* **Enum_Val**. Enumeration value for which the text representation is to be returned.
+
+#### Returned value
+Identifier_Text value with the text representation of `Enum_Val`.
+
 #### Exceptions
-* **CryptAda_Identifier_Error** if `From` is a null identifier.
-* **CryptAda_Storage_Error** if an error is raised when allocating space for the copied items.
+None.
+
+
+
+
+
 
 ### Text_2_Identifier
 #### Specification
