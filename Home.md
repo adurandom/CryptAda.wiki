@@ -14,3 +14,4 @@
 * [CryptAda.Pragmatics](https://github.com/adurandom/CryptAda/wiki/CryptAda.Pragmatics)
 * [CryptAda.Lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists)
    * [CryptAda.Lists.Identifier_Item](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Identifier_Item)
+   * [CryptAda.Lists.Enumeration_Item](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists.Enumeration_Item)
