@@ -21,6 +21,42 @@ This is a generic package for manipulating identifier values and identifier item
 
 Enumeration items could be manipulated either by operations in the instantiated package or by the operations in CryptAda.Lists.Identifier_Item. The operations in the instantiated package will check the enumeration identifiers by using the Pos attribute and that the Image attribute for such a Pos matches the identifier value of the item.
 
+## Generic parameters
+#### Specification
+```ada
+generic
+   type Enumeration is (<>);
+package CryptAda.Lists.Enumeration_Item is
+   ...
+end CryptAda.Lists.Enumeration_Item;
+```
+#### Arguments
+Enumeration. Enumerated type.
+
+#### Example
+```ada
+with CryptAda.Lists;
+with CryptAda.Lists.Enumeration_Item;
+
+  ...
+
+declare
+   package Boolean_Item is new CryptAda.Lists.Enumeration_Item(Boolean);
+   B      : Boolean := False;
+   L      : CryptAda.Lists.List;
+begin
+   ...
+
+   -- Inserting a boolean value in a list.
+
+   B := Boolean_Item.Insert_Value(L, 0, "My_Boolean", B);
+   ...
+
+end;
+```
+
+
+
 ## Subprograms
 ### Copy_Identifier
 #### Specification
