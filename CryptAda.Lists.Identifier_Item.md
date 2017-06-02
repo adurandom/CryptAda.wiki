@@ -236,10 +236,10 @@ Three overloaded forms are provided:
 * **Value**. Value of the identifier item.
 
 #### Exceptions
-**CryptAda_List_Kind_Error** if `From_List` current list is Empty.
-**CryptAda_Index_Error** if `At_Position` is not a valid position in `From_List` current list.
-**CryptAda_Identifier_Error** (second form) if the `Item_Name` is a null identifier.
-**CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
-**CryptAda_Named_List_Error** (second and third forms) if `From_List` current list is an unnamed list.
-**CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `From_List`.
-**CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind`.
+* **CryptAda_List_Kind_Error** if `From_List` current list is Empty.
+* **CryptAda_Index_Error** if `At_Position` is not a valid position in `From_List` current list.
+* **CryptAda_Identifier_Error** (second form) if the `Item_Name` is a null identifier.
+* **CryptAda_Syntax_Error** (third form) if the `Identifier_Text` does not conform the syntax for identifiers.
+* **CryptAda_Named_List_Error** (second and third forms) if `From_List` current list is an unnamed list.
+* **CryptAda_Item_Not_Found_Error** (second and third forms) there is no item with `Item_Name` in the current list of `From_List`.
+* **CryptAda_Item_Kind_Error** if `At_Position` or `Item_Name` identify an item whose kind is not `Identifier_Item_Kind`.
