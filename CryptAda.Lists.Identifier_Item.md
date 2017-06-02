@@ -58,3 +58,32 @@ Converts an identifier text to its identifier representation.
 * **CryptAda_Storage_Error** if an error is raised when allocating space for the identifier.
 * **CryptAda_Syntax_Error** if `From` does not meet the syntax rules for identifiers.
 
+### Identifier_2_Text
+#### Specification
+```ada
+   procedure   Identifier_2_Text(
+                  From           : in     Identifier;
+                  To             :    out Identifier_Text;
+                  Length         :    out Positive);
+
+   function    Identifier_2_Text(
+                  From           : in     Identifier)
+      return   Identifier_Text;
+```
+#### Purpose
+Returns the text representation of an identifier value.
+
+Two overloaded forms are provided: a procedure form and a function form.
+
+#### Arguments
+* **From**. Identifier from which the text form is to be returned.
+* **To**. Procedure form, `Identifier_Text` object where the text form of `From` will be copied.
+* **Length**. Procedure form, number of characters copied to `To`.
+
+### Returned value
+Function form, `Identifier_Text` value containing the text representation of `From`.
+
+#### Exceptions
+* **CryptAda_Identifier_Error** if `From` is a null identifier.
+* **CryptAda_Overflow_Error** (procedure form) if `To` length is not enough to hold the text representation of `From`.
+
