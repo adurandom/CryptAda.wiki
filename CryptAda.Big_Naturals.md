@@ -120,4 +120,28 @@ type Big_Natural is private;
 ```
 ## Subprograms
 ### To_Big_Natural
+#### Specification
+```ada   
+function    To_Big_Natural(
+               From           : in     CryptAda.Pragmatics.Byte_Array;
+               Order          : in     CryptAda.Pragmatics.Byte_Order := CryptAda.Pragmatics.Little_Endian)
+   return   Big_Natural;
+      
+function    To_Big_Natural(
+               From           : in     Digit_Sequence)
+   return   Big_Natural;
+      
+function    To_Big_Natural(
+               From           : in     Digit)
+   return   Big_Natural;
+```
+
+#### Purpose
+These subprograms allow to create `Big_Natural` values from other external representations. Three overloaded forms are provided which allow to create Big_Natural values from `Byte_Array`, `Digit_Sequence`, and `Digit` values.
+
+#### Arguments
+
+
+
+
 
