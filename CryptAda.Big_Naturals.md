@@ -42,4 +42,6 @@
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
 
-**CryptAda** big natural numbers, as any other number, consist of a sequence of digits. In this case, in order to provide the capabilities required for cryptography aplications, each digit has a size of 32 bit so a single digit could represent values in the range `0 .. (2 ** 32 - 1)`
+**CryptAda** big natural numbers, as any other number, consist of a sequence of digits. In this case, in order to provide the capabilities required for cryptography aplications, each digit has a size of 32 bit so a single digit could represent values in the range `0 .. (2 ** 32 - 1)` or, in decimal from 0 to 4,294,967,295.
+
+CryptAda.Big_Naturals is a generic package that must be instantiated providing a positive generic argument which is the maximum number of digits a Big_Natural number could have. So, for example, if instantiated used the value 256, the Big_Natural type could represent values in the range 0 .. (2 ** 8196 - 1) or 8196-bit values which is an insanely big number (you could check it out by using [this calculator](https://defuse.ca/big-number-calculator.htm)).
