@@ -3,6 +3,8 @@
 * [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#generic_parameters)
 * [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#constants)
 * [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#types)
+   * [Digit](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#digit)
+
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subprograms)
 
 ## Overview
