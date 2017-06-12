@@ -4,6 +4,7 @@
 * [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#constants)
 * [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#types)
   * [Digit](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#digit)
+  * [Digit_Sequence](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#digit_sequence)
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subprograms)
 
 ## Overview
@@ -81,21 +82,22 @@ subtype Significant_Bits is Natural range 0 .. Max_Bits;
 ```
 
 ### Jacobi
-Type for representing [Jacobi symbols (Wikipedia)](https://en.wikipedia.org/wiki/Jacobi_symbol)result.
+Type for representing [Jacobi symbols (Wikipedia)](https://en.wikipedia.org/wiki/Jacobi_symbol).
 
 ```ada
 subtype Jacobi is Integer range -1 .. 1;
 ```
 
-   --[Prime_Test_Result]--------------------------------------------------------
-   -- Enumeration for prime test results.
-   -----------------------------------------------------------------------------
-   
-   type Prime_Test_Result is (Composite, Prime);
-   
-   --[Big_Natural]--------------------------------------------------------------
-   -- Type that represents the big natural values.
-   -----------------------------------------------------------------------------
-   
-   type Big_Natural is private;
+### Prime_Test_Result
+Enumeration whose values represent the result returned by [primality tests (Wikipedia)](https://en.wikipedia.org/wiki/Primality_test). `Composite` indicates that the number object of test is composite and `Prime` indicates that the number is probably prime.
+
+```ada   
+type Prime_Test_Result is (Composite, Prime);
+```
+### Big_Natural   
+Private type that represent the Big_Natural values handled by this package.
+
+```ada   
+type Big_Natural is private;
+```
 
