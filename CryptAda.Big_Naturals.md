@@ -1,10 +1,15 @@
 ## Contents
 * [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#overview)
-* [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#generic_parameters)
+* [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#generic-parameters)
 * [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#constants)
 * [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#types)
   * [Digit](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#digit)
   * [Digit_Sequence](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#digit_sequence)
+  * [Significant_Digits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#significant_digits)
+  * [Significant_Bits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#significant_bits)
+  * [Jacobi](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#jacobi)
+  * [Prime_Test_Result](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#prime_test_result)
+  * [Big_Natural](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#big_natural)
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subprograms)
 
 ## Overview
