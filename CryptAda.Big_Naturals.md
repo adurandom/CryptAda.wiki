@@ -57,3 +57,45 @@ The type that represent the digits that conform a `Big_Natural` value.
 ```ada
 subtype Digit is CryptAda.Pragmatics.Four_Bytes;
 ```
+
+### Digit_Sequence
+Constrained array of Digit values that represent the sequence of digits of a `Big_Natural` value. This type is used as
+an external representation of `Big_Natural` values.
+
+```ada
+subtype Digit_Sequence is CryptAda.Pragmatics.Four_Bytes_Array(1 .. Max_Digits);
+```
+
+### Significant_Digits
+Type whose values are used to represent the number of significant digits that `Big_Natural` values have.
+
+```ada
+subtype Significant_Digits is Natural range 0 .. Max_Digits;
+```
+
+### Significant_Bits
+Type whose values are used to represent the number of significant bits that `Big_Natural` values have.
+
+```ada
+subtype Significant_Bits is Natural range 0 .. Max_Bits;
+```
+
+### Jacobi
+Type for representing [Jacobi symbols (Wikipedia)](https://en.wikipedia.org/wiki/Jacobi_symbol)result.
+
+```ada
+subtype Jacobi is Integer range -1 .. 1;
+```
+
+   --[Prime_Test_Result]--------------------------------------------------------
+   -- Enumeration for prime test results.
+   -----------------------------------------------------------------------------
+   
+   type Prime_Test_Result is (Composite, Prime);
+   
+   --[Big_Natural]--------------------------------------------------------------
+   -- Type that represents the big natural values.
+   -----------------------------------------------------------------------------
+   
+   type Big_Natural is private;
+
