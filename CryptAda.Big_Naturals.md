@@ -141,7 +141,13 @@ These subprograms allow to create `Big_Natural` values from other external repre
 
 #### Arguments
 * **From**. Depending on the overloaded form either a `Byte_Array`, a `Digit_Sequence`, or a `Digit` value which will be converted to the `Big_Natural` value.
-* **Order**. In the first overloaded form, `Byte_Order` value that specifies the order of significance of bytes in the byte array `From.`
+* **Order**. In the first overloaded form, `Byte_Order` value that specifies the order of significance of bytes in the byte array `From`.
+
+### Returned value
+All three forms return the Big_Natural value corresponding to the external representation.
+
+#### Exceptions
+* **CryptAda_Overflow_Error** could be raised in the first overloaded form if the Byte_Array could not be represented as a `Big_Natural` value.
 
 
 
