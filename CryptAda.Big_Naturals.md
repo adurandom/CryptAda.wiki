@@ -2,8 +2,8 @@
 * [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#overview)
 * [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#generic_parameters)
 * [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#constants)
-* [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#types)
-* [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#subprograms)
+* [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#types)
+* [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subprograms)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
@@ -43,10 +43,16 @@ begin
 end;
 ```
 ## Constants
-The package declares the next public constants that set the number of bits a Big_Natural digit has and the maximum number of bits a Big_Natural value has for an specific instantiation:
+The package declares the next public constants that set the number of bits a `Big_Natural` digit has and the maximum number of bits a `Big_Natural` value has for an specific instantiation:
 
 ```ada
 Digit_Bits                    : constant Positive := 32;
 Max_Bits                      : constant Positive := Digit_Bits * Max_Digits;
 ```
-   
+## Types   
+### Digit
+The type that represent the digits that conform a `Big_Natural` value.
+
+```ada
+subtype Digit is CryptAda.Pragmatics.Four_Bytes;
+```
