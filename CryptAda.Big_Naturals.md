@@ -79,7 +79,7 @@ subtype Digit is CryptAda.Pragmatics.Four_Bytes;
 
 ### Digit_Sequence
 Constrained array of Digit values that represent the sequence of digits of a `Big_Natural` value. This type is used as
-an external representation of `Big_Natural` values.
+an external representation of `Big_Natural` values. In `Digit_Sequences` the order of the digits follows the `Little_Endian` convention that means the lowest the index the lesser the significance of the bytes.
 
 ```ada
 subtype Digit_Sequence is CryptAda.Pragmatics.Four_Bytes_Array(1 .. Max_Digits);
@@ -140,7 +140,8 @@ function    To_Big_Natural(
 These subprograms allow to create `Big_Natural` values from other external representations. Three overloaded forms are provided which allow to create Big_Natural values from `Byte_Array`, `Digit_Sequence`, and `Digit` values.
 
 #### Arguments
-
+* **From**. Depending on the overloaded form either a `Byte_Array`, a `Digit_Sequence`, or a `Digit` value which will be converted to the `Big_Natural` value.
+* **Order**. In the first overloaded form, `Byte_Order` value that specifies the order of significance of bytes in the byte array `From.`
 
 
 
