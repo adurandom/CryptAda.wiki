@@ -35,7 +35,7 @@ with CryptAda.Big_Naturals;
 
 declare
    package BN_8196 is new CryptAda.Big_Naturals(Max_Digits => 256);
-   use BN_256;
+   use BN_8196;
 
    Big_One     : Big_Natural;
 begin
