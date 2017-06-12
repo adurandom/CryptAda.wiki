@@ -12,6 +12,8 @@
   * [Big_Natural](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#big_natural)
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subprograms)
   * [To_Big_Natural](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#to_big_natural)
+  * [Get_Digit_Sequence](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_digit_sequence)
+  * [Get_Bytes](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_bytes)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
@@ -148,6 +150,49 @@ All three forms return the Big_Natural value corresponding to the external repre
 
 #### Exceptions
 * **CryptAda_Overflow_Error** could be raised in the first overloaded form if the `From` `Byte_Array` could not be represented as a `Big_Natural` value.
+
+### Get_Digit_Sequence
+#### Specification
+```ada   
+function    Get_Digit_Sequence(
+               From           : in     Big_Natural)
+   return   Digit_Sequence;
+```
+
+#### Purpose
+Returns the `Digit_Sequence` corresponding to a `Big_Natural` value. 
+
+#### Arguments
+* **From**. `Big_Natural` value to obtain its `Digit_Sequence` from.
+
+#### Returned value
+`Digit_Sequence` value representing the `Big_Natural` value. The returned sequence is padded with (unsignificant) 0 digits up to `Max_Digits` length.
+
+#### Exceptions
+None.
+
+### Get_Bytes
+#### Specification
+```ada   
+   function    Get_Bytes(
+                  From           : in     Big_Natural;
+                  Order          : in     CryptAda.Pragmatics.Byte_Order := CryptAda.Pragmatics.Little_Endian)
+      return   CryptAda.Pragmatics.Byte_Array;
+```
+
+#### Purpose
+Returns a `Byte_Array` value with the representation of a `Big_Natural` value.
+
+#### Arguments
+* **From**. `Big_Natural` value to obtain its Bytes from.
+* **Order**. `Byte_Order` value that specifies the byte ordering in the returning `Byte_Array`.
+
+#### Returned value
+`Byte_Array` value corresponding to `From` in the specified `Order`. The byte array returned is unpadded.
+
+#### Exceptions
+None.
+
 
 
 
