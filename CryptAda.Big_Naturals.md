@@ -50,12 +50,24 @@ begin
 end;
 ```
 ## Constants
+### Big_Natural sizing constant
 The package declares the next public constants that set the number of bits a `Big_Natural` digit has and the maximum number of bits a `Big_Natural` value has for an specific instantiation:
 
 ```ada
 Digit_Bits                    : constant Positive := 32;
 Max_Bits                      : constant Positive := Digit_Bits * Max_Digits;
 ```
+
+### Big_Natural special values
+Next constants represent special values for `Big_Natural`s. `Zero`, `One` and `Two` represent the three first values (0, 1, and 2) and `Last` represents the largest Big_Natural for a particular package instantiation.
+
+```ada
+Zero                          : constant Big_Natural;
+One                           : constant Big_Natural;
+Two                           : constant Big_Natural;
+Last                          : constant Big_Natural;
+```
+
 ## Types   
 ### Digit
 The type that represent the digits that conform a `Big_Natural` value.
@@ -105,4 +117,4 @@ Private type that represent the Big_Natural values handled by this package.
 ```ada   
 type Big_Natural is private;
 ```
-
+## Subprograms
