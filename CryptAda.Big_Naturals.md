@@ -147,7 +147,7 @@ These subprograms allow to create `Big_Natural` values from other external repre
 All three forms return the Big_Natural value corresponding to the external representation.
 
 #### Exceptions
-* **CryptAda_Overflow_Error** could be raised in the first overloaded form if the Byte_Array could not be represented as a `Big_Natural` value.
+* **CryptAda_Overflow_Error** could be raised in the first overloaded form if the `From` `Byte_Array` could not be represented as a `Big_Natural` value.
 
 
 
