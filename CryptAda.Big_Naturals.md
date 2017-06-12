@@ -11,6 +11,8 @@
   * [Prime_Test_Result](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#prime_test_result)
   * [Big_Natural](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#big_natural)
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subprograms)
+  1. Obtaining Big_Natural values from other (external) representations
+    * 
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
@@ -119,3 +121,4 @@ type Big_Natural is private;
 ```
 ## Subprograms
 ### 1. Obtaining Big_Natural values from other representations
+#### To_Big_Natural
