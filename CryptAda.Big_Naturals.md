@@ -1,7 +1,7 @@
 ## Contents
 * [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#overview)
 * [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#generic_parameters)
-* [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#constants)
+* [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#constants)
 * [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#types)
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#subprograms)
 
@@ -42,3 +42,16 @@ begin
    ...
 end;
 ```
+## Constants
+   --[Digit_Bits]---------------------------------------------------------------
+   -- Maximum number of bits in a Digit
+   -----------------------------------------------------------------------------
+   
+   Digit_Bits                    : constant Positive := 32;
+
+   --[Max_Bits]-----------------------------------------------------------------
+   -- Maximum number of bits in a Big_Natural value.
+   -----------------------------------------------------------------------------
+   
+   Max_Bits                      : constant Positive := Digit_Bits * Max_Digits;
+   
