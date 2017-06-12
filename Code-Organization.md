@@ -5,6 +5,7 @@
 * **CryptAda.Pragmatics**. Contains the definition of basic modular types and related functionality.
 * **CryptAda.Utils**. Contains some utility functionality.
 * **CryptAda.Lists**. Functionality for handling Lists.
+* **CryptAda.Big_Naturals**. Package for handling multiprecission netural number arithmetic.
 * **CryptAda.Text_Encoders**. Contains the text encoding/decoding algorithms.
 * **CryptAda.Digests**. Implements the message digests algorithms.
 * **CryptAda.Ciphers**. Implements the cipher algorithms.
