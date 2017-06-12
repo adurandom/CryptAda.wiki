@@ -14,6 +14,8 @@
   * [To_Big_Natural](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#to_big_natural)
   * [Get_Digit_Sequence](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_digit_sequence)
   * [Get_Bytes](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_bytes)
+  * [Get_Significant_Digits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_significant_digits)
+  * [Get_Significant_Bits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_significant_bits)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
@@ -193,7 +195,42 @@ Returns a `Byte_Array` value with the representation of a `Big_Natural` value.
 #### Exceptions
 None.
 
+### Get_Significant_Digits
+#### Specification
+```ada   
+   function    Get_Significant_Digits(
+                  From           : in     Big_Natural)
+      return   Significant_Digits;
+```
 
+#### Purpose
+Returns the number of significant digits a `Big_Natural` value has.
 
+#### Arguments
+* **From**. `Big_Natural` value to obtain its significant digits.
 
+#### Returned value
+`Significant_Digits` value with the number of significant digits in `From`. 0 if `From = Zero`.
 
+#### Exceptions
+None.
+
+### Get_Significant_Bits
+#### Specification
+```ada   
+   function    Get_Significant_Bits(
+                  From           : in     Big_Natural)
+      return   Significant_Bits;
+```
+
+#### Purpose
+Returns the number of significant bits a `Big_Natural` value has.
+
+#### Arguments
+* **From**. `Big_Natural` value to obtain its significant bits.
+
+#### Returned value
+`Significant_Bits` value with the number of significant bits in `From`. 0 if `From = Zero`.
+
+#### Exceptions
+None.
