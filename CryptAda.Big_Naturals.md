@@ -43,15 +43,10 @@ begin
 end;
 ```
 ## Constants
-   --[Digit_Bits]---------------------------------------------------------------
-   -- Maximum number of bits in a Digit
-   -----------------------------------------------------------------------------
-   
-   Digit_Bits                    : constant Positive := 32;
+The package declares the next public constants that set the number of bits a Big_Natural digit has and the maximum number of bits a Big_Natural value has for an specific instantiation:
 
-   --[Max_Bits]-----------------------------------------------------------------
-   -- Maximum number of bits in a Big_Natural value.
-   -----------------------------------------------------------------------------
-   
-   Max_Bits                      : constant Positive := Digit_Bits * Max_Digits;
+```ada
+Digit_Bits                    : constant Positive := 32;
+Max_Bits                      : constant Positive := Digit_Bits * Max_Digits;
+```
    
