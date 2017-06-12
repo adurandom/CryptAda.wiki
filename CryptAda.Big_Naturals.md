@@ -1,47 +1,17 @@
 ## Contents
 * [Overview](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#overview)
-  * [Lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#lists)
-  * [List items](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list-items)
-  * [Identifier values](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#identifier-values)
-  * [Outermost and current lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#outermost-and-current-lists)
-  * [Summary of operations on lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#summary-of-operations-on-lists)
-  * [Text representations of lists](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#text-representation-of-lists)
-  * [Sources](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#sources)
+* [Generic parameters](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#generic_parameters)
 * [Constants](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#constants)
 * [Types](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#types)
-  * [List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list)
-  * [List_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_text)
-  * [List_Size](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_size)
-  * [Position_Count](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#position_count)
-  * [Insert_Count](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#insert_count)
-  * [List_Kind](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_kind)
-  * [Item_Kind](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#item_kind)
-  * [Identifier](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#identifier)
-  * [Identifier_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#identifier_text)  
 * [Subprograms](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#subprograms)
-  * [Copy_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#copy_list)
-  * [Make_Empty](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#make_empty)
-  * [List_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_text)
-  * [Text_2_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#text_2_list)
-  * [List_2_Text](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#list_2_text)
-  * [Is_Equal](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#is_equal)
-  * [Delete](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#delete)
-  * [Get_List_Kind](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#get_list_kind)
-  * [Get_Item_Kind](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#get_item_kind)
-  * [Splice](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#splice)
-  * [Concatenate](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#concatenate)
-  * [Extract_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#extract_list)
-  * [Number_Of_Items](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#number_of_items)
-  * [Position_Of_Current_List](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#position_of_current_list)
-  * [Current_List_Is_Outermost](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#current_list_is_outermost)
-  * [Make_Containing_List_Current](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#make_containing_list_current)
-  * [Get_Item_Name](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#get_item_name)
-  * [Get_Item_Position](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#get_item_position)
-  * [Contains_Item](https://github.com/adurandom/CryptAda/wiki/CryptAda.Lists#contains_item)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
 
 **CryptAda** big natural numbers, as any other number, consist of a sequence of digits. In this case, in order to provide the capabilities required for cryptography aplications, each digit has a size of 32 bit so a single digit could represent values in the range `0 .. (2 ** 32 - 1)` or, in decimal from 0 to 4,294,967,295.
 
-CryptAda.Big_Naturals is a generic package that must be instantiated providing a positive generic argument which is the maximum number of digits a Big_Natural number could have. So, for example, if instantiated used the value 256, the Big_Natural type could represent values in the range 0 .. (2 ** 8196 - 1) or 8196-bit values which is an insanely big number (you could check it out by using [this calculator](https://defuse.ca/big-number-calculator.htm)).
+CryptAda.Big_Naturals is a generic package that must be instantiated providing a positive generic argument which is the maximum number of digits a Big_Natural number could have. So, for example, if instantiated used the value 256, the Big_Natural type could represent values in the range 0 .. (2 ** 8196 - 1) or 8,196-bit values (which, by the way, could beinsanely big numbers, you could check it out by using [this calculator](https://defuse.ca/big-number-calculator.htm)).
+
+The name Big_Natural was provided by historical reasons and could be misleading because Big_Natural values could act as naturals and as modular values depending on the operations performed.
+
+## Generic parameters
