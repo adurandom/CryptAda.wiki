@@ -16,6 +16,7 @@
   * [Get_Bytes](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_bytes)
   * [Get_Significant_Digits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_significant_digits)
   * [Get_Significant_Bits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_significant_bits)
+  * [Comparision operators](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#comparision-operators)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
@@ -231,6 +232,48 @@ Returns the number of significant bits a `Big_Natural` value has.
 
 #### Returned value
 `Significant_Bits` value with the number of significant bits in `From`. 0 if `From = Zero`.
+
+#### Exceptions
+None.
+
+### Comparision operators
+#### Specification
+```ada   
+   function    "="(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural)
+      return   Boolean;
+      
+   function    ">"(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural)
+      return   Boolean;
+
+   function    ">="(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural)
+      return   Boolean;
+      
+   function    "<"(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural)
+      return   Boolean;
+
+   function    "<="(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural)
+      return   Boolean;
+```
+
+#### Purpose
+These functions provide the full set of comparision operators for Big_Natural value. Their meaning is the usual meaning for those operators so no additional remarks are required.
+
+#### Arguments
+* **Left**. First `Big_Natural` to compare.
+* **Right**. Second `Big_Natural` to compare.
+
+#### Returned value
+`Boolean` value with the result of comparision.
 
 #### Exceptions
 None.
