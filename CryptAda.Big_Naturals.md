@@ -18,6 +18,7 @@
   * [Get_Significant_Bits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_significant_bits)
   * [Comparision operators](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#comparision-operators)
   * [Add](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#add)
+  * ["+" (addition operator)](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#addition-operator)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
@@ -304,7 +305,7 @@ These procedures implement arithmetic addition of `Big_Natural` values and the a
 #### Exceptions
 * **CryptAda_Overflow_Error** will be raised if addition result could not be represented by a `Big_Natural` value.
 
-### "+" operator
+### Addition operator
 #### Specification
 ```ada   
    function    "+"(
