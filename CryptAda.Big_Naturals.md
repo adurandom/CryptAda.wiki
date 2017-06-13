@@ -303,3 +303,35 @@ These procedures implement arithmetic addition of `Big_Natural` values and the a
 
 #### Exceptions
 * **CryptAda_Overflow_Error** will be raised if addition result could not be represented by a `Big_Natural` value.
+
+### Addition operator
+#### Specification
+```ada   
+   function    "+"(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural)
+      return   Big_Natural;
+
+   function    "+"(
+                  Left           : in     Digit;
+                  Right          : in     Big_Natural)
+      return   Big_Natural;
+
+   function    "+"(
+                  Left           : in     Big_Natural;
+                  Right          : in     Digit)
+      return   Big_Natural;
+```
+
+#### Purpose
+These functions provide the full set of addition operators for `Big_Natural` values and `Digit` values. 
+
+#### Arguments
+* **Left**. First summand, either a `Big_Natural` or a `Digit` depending on the overloaded form.
+* **Right**. Second summand either a `Big_Natural` or a `Digit` depending on the overloaded form.
+
+#### Returned value
+`Big_Natural` value with the result of addition.
+
+#### Exceptions
+* **CryptAda_Overflow_Error** will be raised if addition result could not be represented by a `Big_Natural` value.
