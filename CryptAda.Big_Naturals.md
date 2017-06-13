@@ -304,7 +304,7 @@ These procedures implement arithmetic addition of `Big_Natural` values and the a
 #### Exceptions
 * **CryptAda_Overflow_Error** will be raised if addition result could not be represented by a `Big_Natural` value.
 
-### Addition operator
+### + operator
 #### Specification
 ```ada   
    function    "+"(
