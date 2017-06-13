@@ -17,6 +17,7 @@
   * [Get_Significant_Digits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_significant_digits)
   * [Get_Significant_Bits](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#get_significant_bits)
   * [Comparision operators](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#comparision-operators)
+  * [Add](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#add)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
@@ -277,3 +278,28 @@ These functions provide the full set of comparision operators for Big_Natural va
 
 #### Exceptions
 None.
+
+### Add
+#### Specification
+```ada   
+   procedure   Add(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural;
+                  Sum            :    out Big_Natural);
+
+   procedure   Add(
+                  Left           : in     Big_Natural;
+                  Right          : in     Digit;
+                  Sum            :    out Big_Natural);
+```
+
+#### Purpose
+These procedures implement arithmetic addition of `Big_Natural` values and the addition of a `Big_Natural` and a `Digit` value returning, as a `Big_Natural`, the result of addition.
+
+#### Arguments
+* **Left**. `Big_Natural` summand.
+* **Right**. Either a `Big_Natural` or a `Digit` summad to add to `Left`.
+* **Sum**. `Big_Natural` value that, on procedure return, will contain addition result.
+
+#### Exceptions
+* **CryptAda_Overflow_Error** will be raised if addition result could not be represented by a `Big_Natural` value.
