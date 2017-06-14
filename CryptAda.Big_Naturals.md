@@ -31,8 +31,8 @@ The name Big_Natural was provided by historical reasons and could be misleading 
 
 ### Taxonomy of operations on Big_Naturals
 Operations provided in this package could be classified in the following way.
-1. Conversions from/to external representations. These operations provide functionality to set Big_Natural values for convenient external representations (Digit_Sequence, Byte_Array or Digit) and to get such a convenient representation from a Big_Natural value.
-1. Getting information of Big_Natural values. Obtaining the number of significant digits or the number of significant bits a Big_Natural value has.
+1. _**Conversions from/to external representations**_. These operations provide functionality to set Big_Natural values for convenient external representations (Digit_Sequence, Byte_Array or Digit) and to get such a convenient representation from a Big_Natural value.
+1. _**Getting information of Big_Natural values**_. Obtaining the number of significant digits or the number of significant bits a Big_Natural value has.
 ## Generic parameters
 ### Max_Digits
 ```ada
