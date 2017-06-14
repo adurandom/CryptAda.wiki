@@ -20,7 +20,7 @@
   * [Add](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#add)
   * ["+" (addition operator)](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#addition-operator)
   * [Subtract](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subtract)
-  * ["-" (addition operator)](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subtraction-operator)
+  * ["-" (subtraction operator)](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subtraction-operator)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
