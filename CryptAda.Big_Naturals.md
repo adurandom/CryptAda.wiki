@@ -33,6 +33,9 @@ The name Big_Natural was provided by historical reasons and could be misleading 
 Operations provided in this package could be classified in the following way.
 1. _**Conversions from/to external representations**_. These operations provide functionality to set Big_Natural values for convenient external representations (Digit_Sequence, Byte_Array or Digit) and to get such a convenient representation from a Big_Natural value.
 1. _**Getting information of Big_Natural values**_. Obtaining the number of significant digits or the number of significant bits a Big_Natural value has.
+1. _**Comparison operators**_. That allow to compare two Big_Natural values, are implemented as the usual relational operators "=", ">", ">=", "<", and "<=".
+1. _**Arithmetic operations**_. Usual arithmetic operations: addition, subtraction, multiplication, squaring, division and remainder which are provided as procedures or as functions using the usual arithmetic operators ("+", "-", "*", "/", and "mod"). The set of operations is extended to allow for mixed operations among Big_Natural and Digit values.
+
 ## Generic parameters
 ### Max_Digits
 ```ada
