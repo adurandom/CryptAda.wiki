@@ -19,6 +19,8 @@
   * [Comparision operators](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#comparision-operators)
   * [Add](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#add)
   * ["+" (addition operator)](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#addition-operator)
+  * [Subtract](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subtract)
+  * ["-" (addition operator)](https://github.com/adurandom/CryptAda/wiki/CryptAda.Big_Naturals#subtraction-operator)
 
 ## Overview
 Cryptography is mostly a practical application of number theory, this package provides the core implementation of the numeric primitives that will be used by most of the cryptographic algorithms in **CryptAda**. This package provides an implementation of multiprecission natural number arithmetic.
@@ -343,3 +345,55 @@ These functions provide the full set of addition operators for `Big_Natural` val
 
 #### Exceptions
 * **CryptAda_Overflow_Error** will be raised if addition result could not be represented by a `Big_Natural` value.
+
+### Subtract
+#### Specification
+```ada   
+   procedure   Subtract(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural;
+                  Subt           :    out Big_Natural);
+
+   procedure   Subtract(
+                  Left           : in     Big_Natural;
+                  Right          : in     Digit;
+                  Subt           :    out Big_Natural);
+```
+
+#### Purpose
+These procedures implement arithmetic subtraction of `Big_Natural` values and the subtration of a `Digit` value from a `Big_Natural` value. The procedures return subtraction result as an out `Big_Natural` argument.
+
+#### Arguments
+* **Left**. `Big_Natural` minuend of subtraction.
+* **Right**. Either a `Big_Natural` or a `Digit`, subtrahend of subtraction.
+* **Sum**. `Big_Natural` value that, on procedure return, will contain subtraction result.
+
+#### Exceptions
+* **CryptAda_Underflow_Error** will be raised if `Right` > `Left`.
+
+### Subtraction operator
+#### Specification
+```ada   
+   function    "-"(
+                  Left           : in     Big_Natural;
+                  Right          : in     Big_Natural)
+      return   Big_Natural;
+
+   function    "-"(
+                  Left           : in     Big_Natural;
+                  Right          : in     Digit)
+      return   Big_Natural;
+```
+
+#### Purpose
+Subtract either a `Big_Natural` value or a `Digit` value from a `Big_Natural` value and return subtraction result. 
+
+#### Arguments
+* **Left**. Minuend, a `Big_Natural` value.
+* **Right**. Subtrahend, either a `Big_Natural` or a `Digit` depending on the overloaded form.
+
+#### Returned value
+`Big_Natural` value with the result of subtraction.
+
+#### Exceptions
+* **CryptAda_Underflow_Error** will be raised if `Right` > `Left`.
