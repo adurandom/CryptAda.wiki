@@ -366,7 +366,7 @@ These procedures implement arithmetic subtraction of `Big_Natural` values and th
 #### Arguments
 * **Left**. `Big_Natural` minuend of subtraction.
 * **Right**. Either a `Big_Natural` or a `Digit`, subtrahend of subtraction.
-* **Sum**. `Big_Natural` value that, on procedure return, will contain subtraction result.
+* **Subt**. `Big_Natural` value that, on procedure return, will contain subtraction result.
 
 #### Exceptions
 * **CryptAda_Underflow_Error** will be raised if `Right` > `Left`.
