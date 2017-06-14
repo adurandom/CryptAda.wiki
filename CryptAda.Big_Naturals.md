@@ -29,6 +29,10 @@ CryptAda.Big_Naturals is a generic package that must be instantiated providing a
 
 The name Big_Natural was provided by historical reasons and could be misleading because Big_Natural values could act as naturals and as modular values depending on the operations performed.
 
+### Taxonomy of operations on Big_Naturals
+Operations provided in this package could be classified in the following way.
+1. Conversions from/to external representations. These operations provide functionality to set Big_Natural values for convenient external representations (Digit_Sequence, Byte_Array or Digit) and to get such a convenient representation from a Big_Natural value.
+1. Getting information of Big_Natural values. Obtaining the number of significant digits or the number of significant bits a Big_Natural value has.
 ## Generic parameters
 ### Max_Digits
 ```ada
